@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowLeft, Search, X } from "lucide-react";
+import { ArrowLeft, Play, Search, X } from "lucide-react";
 import {
   categoryLabels,
   categoryOrder,
@@ -20,7 +20,7 @@ import { ArabicVideosDialog } from "@/components/ArabicVideos";
 import { AnatomyDialog, BowelAnatomyDialog } from "@/components/AnatomyDialog";
 import { anatomyStrings } from "@/data/anatomy";
 import { bowelAnatomyStrings } from "@/data/bowel-anatomy";
-import { arabicVideosStrings } from "@/data/arabic-videos";
+import { arabicVideos, arabicVideosStrings } from "@/data/arabic-videos";
 import { categoryFeatureOrder, categoryFeatures } from "@/data/category-features";
 import { getIcHomeVideos } from "@/data/ic-home-videos";
 import { bodyEducationHeading, getBodyEducationVideos } from "@/data/body-education-videos";
@@ -360,21 +360,38 @@ function Index() {
                       )}
                     </ul>
                     {showAnatomy && (active === "women" || active === "men") && (
-                      <ul className="mt-4 grid gap-4 sm:grid-cols-2">
-                        <li>
+                      <ul className="mt-4 grid items-stretch gap-4 sm:grid-cols-2">
+                        <li className="flex">
                           <ArabicVideosDialog
                             audience={active}
                             trigger={
-                              <button type="button" className={secondaryCard}>
-                                <span className="text-card-foreground text-lg font-semibold tracking-tight text-balance">
-                                  {av.cardTitle}
+                              <button type="button" className={learnCard}>
+                                <span className="flex items-start gap-3">
+                                  <span className="border-border bg-background text-foreground grid size-9 shrink-0 place-items-center rounded-full border">
+                                    <Play className="size-4 translate-x-px" aria-hidden="true" />
+                                  </span>
+                                  <span className="min-w-0">
+                                    <span className="text-card-foreground block text-base font-semibold tracking-tight text-balance">
+                                      {av.cardTitle}
+                                    </span>
+                                    <span
+                                      className="text-muted-foreground mt-1 block text-sm"
+                                      dir="rtl"
+                                      lang="ar"
+                                    >
+                                      {av.cardSubtitle}
+                                    </span>
+                                  </span>
                                 </span>
-                                <span
-                                  className="text-muted-foreground mt-2 text-base"
-                                  dir="rtl"
-                                  lang="ar"
-                                >
-                                  {av.cardSubtitle}
+                                <span className="bg-muted mt-4 flex h-28 w-full items-center justify-center overflow-hidden rounded-xl">
+                                  <img
+                                    src={publicUrl(
+                                      arabicVideos.find((video) => video.audience === active)
+                                        ?.poster ?? "",
+                                    )}
+                                    alt=""
+                                    className="h-full w-full object-contain"
+                                  />
                                 </span>
                               </button>
                             }

@@ -23,9 +23,7 @@ export function ArabicVideosDialog({
   const { locale } = useLocale();
   const t = arabicVideosStrings[locale];
   const videos = audience
-    ? arabicVideos.filter((video) =>
-        audience === "women" ? video.titleEn.includes("women") : video.titleEn.includes("men"),
-      )
+    ? arabicVideos.filter((video) => video.audience === audience)
     : arabicVideos;
 
   return (

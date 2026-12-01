@@ -7,6 +7,7 @@ export type ArabicVideo = {
   src: string;
   /** Optional poster image URL. */
   poster?: string;
+  audience: "women" | "men";
   titleEn: string;
   titleAr: string;
 };
@@ -15,11 +16,15 @@ export type ArabicVideo = {
 export const arabicVideos: ArabicVideo[] = [
   {
     src: femaleVideo.url,
+    poster: "/media/arabic-cic-thumb-women.jpg",
+    audience: "women",
     titleEn: "CIC for women — Bladder management",
     titleAr: "القسطرة البولية الذاتية للنساء — العناية بالمثانة",
   },
   {
     src: maleVideo.url,
+    poster: "/media/arabic-cic-thumb-men.jpg",
+    audience: "men",
     titleEn: "CIC for men — Bladder management",
     titleAr: "القسطرة البولية الذاتية للرجال — العناية بالمثانة",
   },
