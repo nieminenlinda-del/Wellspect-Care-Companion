@@ -130,8 +130,8 @@ function Index() {
 
   const secondaryCard =
     "border-border bg-card focus-visible:ring-primary flex min-h-24 w-full flex-col justify-between rounded-2xl border p-5 text-left shadow-soft transition-colors hover:bg-muted/40 focus-visible:ring-2 focus-visible:outline-none";
-  const videoCard =
-    "border-border bg-card focus-visible:ring-primary flex h-full w-full flex-col justify-start overflow-hidden rounded-2xl border p-5 text-left shadow-soft transition-colors hover:bg-muted/40 focus-visible:ring-2 focus-visible:outline-none clinic-landscape:flex-row clinic-landscape:items-center clinic-landscape:gap-4";
+  const learnCard =
+    "border-border bg-card focus-visible:ring-primary flex h-full w-full flex-col justify-between overflow-hidden rounded-2xl border p-5 text-left shadow-soft transition-colors hover:bg-muted/40 focus-visible:ring-2 focus-visible:outline-none";
 
   return (
     <div className="clinic-page bg-background">
@@ -257,109 +257,12 @@ function Index() {
               )
             ) : (
               <>
-                {(categoryIc.length > 0 || bodyVideos.length > 0 || showAnatomy) && (
-                  <section
-                    className="mt-6"
-                    aria-labelledby={bodyHeading ? "body-education-heading" : undefined}
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-3">
-                      {bodyHeading && (
-                        <h3
-                          id="body-education-heading"
-                          className="text-foreground text-base font-semibold tracking-tight"
-                        >
-                          {bodyHeading}
-                        </h3>
-                      )}
-                      {showAnatomy && active && (
-                        <AnatomyDialog
-                          sex={active === "women" ? "female" : "male"}
-                          trigger={
-                            <button
-                              type="button"
-                              className="border-border bg-card text-foreground hover:bg-muted focus-visible:ring-primary inline-flex min-h-11 items-center gap-2 rounded-full border px-5 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
-                            >
-                              {anatomyStrings[locale].button}
-                            </button>
-                          }
-                        />
-                      )}
-                    </div>
-                    {(categoryIc.length > 0 || bodyVideos.length > 0) && (
-                      <ul className="mt-3 grid items-stretch gap-4 md:grid-cols-2">
-                        {categoryIc.map((video) => (
-                          <li key={video.id} className="flex">
-                            <IcHomeVideoCard video={video} className={videoCard} />
-                          </li>
-                        ))}
-                        {bodyVideos.map((video) => (
-                          <li key={video.id} className="flex">
-                            <IcHomeVideoCard video={video} className={videoCard} compact />
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </section>
-                )}
-                {showAnatomy && (active === "women" || active === "men") && (
-                  <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-                    <li>
-                      <ArabicVideosDialog
-                        audience={active}
-                        trigger={
-                          <button type="button" className={secondaryCard}>
-                            <span className="text-card-foreground text-lg font-semibold tracking-tight text-balance">
-                              {av.cardTitle}
-                            </span>
-                            <span
-                              className="text-muted-foreground mt-2 text-base"
-                              dir="rtl"
-                              lang="ar"
-                            >
-                              {av.cardSubtitle}
-                            </span>
-                          </button>
-                        }
-                      />
-                    </li>
-                    <li>
-                      <EcolabelDialog
-                        trigger={
-                          <button type="button" className={secondaryCard}>
-                            <span className="flex items-start gap-3">
-                              <SwanMark className="size-9 shrink-0" />
-                              <span className="text-card-foreground text-lg font-semibold tracking-tight text-balance">
-                                {eco.cardTitle}
-                              </span>
-                            </span>
-                          </button>
-                        }
-                      />
-                    </li>
-                  </ul>
-                )}
-                {showBowelAnatomy && (
-                  <div className="mt-6 flex flex-wrap items-center justify-end gap-3">
-                    <BowelAnatomyDialog
-                      trigger={
-                        <button
-                          type="button"
-                          className="border-border bg-card text-foreground hover:bg-muted focus-visible:ring-primary inline-flex min-h-11 items-center gap-2 rounded-full border px-5 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
-                        >
-                          {bowelAnatomyStrings[locale].button}
-                        </button>
-                      }
-                    />
-                  </div>
-                )}
                 {showAssortment && (
                   <h3 className="text-foreground mt-6 text-base font-semibold tracking-tight">
                     {active === "bowel" ? t.assortmentNavina : t.assortmentLofric}
                   </h3>
                 )}
-                <ul
-                  className={`grid gap-4 sm:grid-cols-2 clinic-landscape:grid-cols-3 lg:grid-cols-3 ${showAssortment ? "mt-3" : "mt-6"}`}
-                >
+                <ul className="mt-3 grid gap-4 sm:grid-cols-2 clinic-landscape:grid-cols-3 lg:grid-cols-3">
                   {results.map((p) => (
                     <li key={p.id}>
                       <Link
@@ -400,6 +303,120 @@ function Index() {
                   <p className="text-muted-foreground border-border mt-6 rounded-3xl border border-dashed p-10 text-center text-sm">
                     {t.noResults}
                   </p>
+                )}
+                {(categoryIc.length > 0 || bodyVideos.length > 0 || showAnatomy) && (
+                  <section
+                    className="mt-8"
+                    aria-labelledby={bodyHeading ? "body-education-heading" : undefined}
+                  >
+                    {bodyHeading && (
+                      <h3
+                        id="body-education-heading"
+                        className="text-foreground text-base font-semibold tracking-tight"
+                      >
+                        {bodyHeading}
+                      </h3>
+                    )}
+                    <ul className="mt-3 grid items-stretch gap-4 md:grid-cols-2">
+                      {categoryIc.map((video) => (
+                        <li key={video.id} className="flex">
+                          <IcHomeVideoCard video={video} className={learnCard} uniform />
+                        </li>
+                      ))}
+                      {bodyVideos.map((video) => (
+                        <li key={video.id} className="flex">
+                          <IcHomeVideoCard video={video} className={learnCard} uniform />
+                        </li>
+                      ))}
+                      {showAnatomy && (active === "women" || active === "men") && (
+                        <li className="flex">
+                          <AnatomyDialog
+                            sex={active === "women" ? "female" : "male"}
+                            trigger={
+                              <button type="button" className={learnCard}>
+                                <span className="flex items-start gap-3">
+                                  <span className="border-border bg-background text-foreground grid size-9 shrink-0 place-items-center rounded-full border text-sm font-semibold">
+                                    {active === "women" ? "♀" : "♂"}
+                                  </span>
+                                  <span className="text-card-foreground block text-base font-semibold tracking-tight text-balance">
+                                    {anatomyStrings[locale].button}
+                                  </span>
+                                </span>
+                                <span className="bg-muted mt-4 flex h-28 w-full items-center justify-center overflow-hidden rounded-xl">
+                                  <img
+                                    src={publicUrl(
+                                      active === "women"
+                                        ? categoryFeatures.women.image
+                                        : categoryFeatures.men.image,
+                                    )}
+                                    alt=""
+                                    className="h-full w-full object-contain"
+                                  />
+                                </span>
+                              </button>
+                            }
+                          />
+                        </li>
+                      )}
+                    </ul>
+                  </section>
+                )}
+                {showAnatomy && (active === "women" || active === "men") && (
+                  <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                    <li>
+                      <ArabicVideosDialog
+                        audience={active}
+                        trigger={
+                          <button type="button" className={secondaryCard}>
+                            <span className="text-card-foreground text-lg font-semibold tracking-tight text-balance">
+                              {av.cardTitle}
+                            </span>
+                            <span
+                              className="text-muted-foreground mt-2 text-base"
+                              dir="rtl"
+                              lang="ar"
+                            >
+                              {av.cardSubtitle}
+                            </span>
+                          </button>
+                        }
+                      />
+                    </li>
+                    <li>
+                      <EcolabelDialog
+                        trigger={
+                          <button type="button" className={secondaryCard}>
+                            <span className="flex items-start gap-3">
+                              <SwanMark className="size-9 shrink-0" />
+                              <span className="text-card-foreground text-lg font-semibold tracking-tight text-balance">
+                                {eco.cardTitle}
+                              </span>
+                            </span>
+                          </button>
+                        }
+                      />
+                    </li>
+                  </ul>
+                )}
+                {showBowelAnatomy && (
+                  <div className="mt-8 grid items-stretch sm:grid-cols-2">
+                    <BowelAnatomyDialog
+                      trigger={
+                        <button type="button" className={learnCard}>
+                          <span className="text-card-foreground block text-base font-semibold tracking-tight text-balance">
+                            {bowelAnatomyStrings[locale].button}
+                          </span>
+                          <span className="bg-muted mt-4 flex h-28 w-full items-center justify-center overflow-hidden rounded-xl">
+                            <img
+                              src={publicUrl(categoryFeatures.bowel.image)}
+                              alt=""
+                              className="h-full w-full object-contain"
+                            />
+                          </span>
+                        </button>
+                      }
+                    />
+                  </div>
                 )}
                 {showAssortment && (
                   <section className="border-border mt-10 border-t pt-6">

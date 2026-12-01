@@ -956,41 +956,6 @@ export const products: Product[] = [
     storage: origoIfu.storage,
   },
   {
-    id: "lofric-origo",
-    logo: origoLogo.url,
-    videoUrl: origoVideo.url,
-    // Swedish, Finnish, Danish, and Norwegian films have subtitles burned
-    // into the picture, so those locales do not use the shared film's WebVTT.
-    videoByLocale: {
-      sv: "/media/lofric-origo-sv.mp4",
-      fi: "/media/lofric-origo-fi.mp4",
-      da: "/media/lofric-origo-da.mp4",
-      no: "/media/lofric-origo-no.mp4",
-    },
-    captions: origoCaptions,
-    brand: "LoFric",
-    name: "LoFric Origo",
-    spec: "CH 8–18 · 30/40 cm",
-    category: "men",
-    nordicEcolabel: true,
-    image: "/media/lofric-origo.png",
-    summary: {
-      en: "User-friendly and safe, easily folded to pocket size. LoFric® Origo™ is a hydrophilic intermittent catheter. It’s foldable to pocket size, discreet and easy to carry and use anywhere. Choose between the insertion grip or the extendable protective sleeve* to achieve a hygienic insertion. * Available with Nelaton and Flexible tips",
-      sv: "Användarvänlig och säker, vikbar till fickformat. LoFric® Origo™ är en hydrofil tappningskateter för engångsbruk. Den kan vikas till fickformat och gör LoFric Origo diskret och enkel att bära med sig och använda var som helst. Välj mellan det justerbara handtaget eller det heltäckande skyddshöljet* för hygienisk kateterisering. * Finns med Nelaton- och Flexible-tipp.",
-      fi: "Käyttäjäystävällinen ja turvallinen, helposti taitettavissa taskukokoon. LoFric® Origo™ on hydrofiilinen kertakatetri. Se on taitettavissa taskukokoon, huomaamaton ja helppo kuljettaa mukana minne tahansa. Valitse joko liikuteltava asetin tai liikuteltava hygieniasuoja* hygieenisen asettamisen varmistamiseksi. * Saatavana Nelaton- ja Flexible-kärjellä.",
-      da: "Brugervenligt og sikkert, let at folde til lommestørrelse. LoFric® Origo™ er et hydrofilt intermitterende kateter. Det er foldbart til lommestørrelse, diskret og let at have med sig hvor som helst. Vælg mellem indføringsgrebet eller beskyttelseshylster* for at opnå en hygiejnisk indføring. * Tilgængelig med Nelaton og Flexible spidser",
-      no: "Brukervennlig og trygg, kan enkelt brettes og puttes i lommen. LoFric® Origo™ er et hydrofilt intermitterende kateter. Det kan brettes og puttes i lommen, diskret og lett å ta med seg og kan brukes over alt. Velg mellom innføringsgrepet eller den heldekkende og beskyttende innføringshylsen* for en hygienisk innføring. * finnes med Nelaton og Fleksibel tupp",
-    },
-    indications: origoIfu.indications,
-    instructions: origoSteps,
-
-    safety: origoIfu.safety,
-    contraindicationsIntro: origoIfu.contraindicationsIntro,
-    contraindications: origoIfu.contraindications,
-    warningSigns: origoIfu.warningSigns,
-    storage: origoIfu.storage,
-  },
-  {
     // Male articles only (Nelaton 446 and Flexible 448) on every market,
     // so there is no female product. No Sleeve wordmark exists; the Origo
     // mark is shown with “Sleeve” set beside it.
@@ -1031,6 +996,41 @@ export const products: Product[] = [
     contraindications: origoSleeveIfu.contraindications,
     warningSigns: origoSleeveIfu.warningSigns,
     storage: origoSleeveIfu.storage,
+  },
+  {
+    id: "lofric-origo",
+    logo: origoLogo.url,
+    videoUrl: origoVideo.url,
+    // Swedish, Finnish, Danish, and Norwegian films have subtitles burned
+    // into the picture, so those locales do not use the shared film's WebVTT.
+    videoByLocale: {
+      sv: "/media/lofric-origo-sv.mp4",
+      fi: "/media/lofric-origo-fi.mp4",
+      da: "/media/lofric-origo-da.mp4",
+      no: "/media/lofric-origo-no.mp4",
+    },
+    captions: origoCaptions,
+    brand: "LoFric",
+    name: "LoFric Origo",
+    spec: "CH 8–18 · 30/40 cm",
+    category: "men",
+    nordicEcolabel: true,
+    image: "/media/lofric-origo.png",
+    summary: {
+      en: "User-friendly and safe, easily folded to pocket size. LoFric® Origo™ is a hydrophilic intermittent catheter. It’s foldable to pocket size, discreet and easy to carry and use anywhere. Choose between the insertion grip or the extendable protective sleeve* to achieve a hygienic insertion. * Available with Nelaton and Flexible tips",
+      sv: "Användarvänlig och säker, vikbar till fickformat. LoFric® Origo™ är en hydrofil tappningskateter för engångsbruk. Den kan vikas till fickformat och gör LoFric Origo diskret och enkel att bära med sig och använda var som helst. Välj mellan det justerbara handtaget eller det heltäckande skyddshöljet* för hygienisk kateterisering. * Finns med Nelaton- och Flexible-tipp.",
+      fi: "Käyttäjäystävällinen ja turvallinen, helposti taitettavissa taskukokoon. LoFric® Origo™ on hydrofiilinen kertakatetri. Se on taitettavissa taskukokoon, huomaamaton ja helppo kuljettaa mukana minne tahansa. Valitse joko liikuteltava asetin tai liikuteltava hygieniasuoja* hygieenisen asettamisen varmistamiseksi. * Saatavana Nelaton- ja Flexible-kärjellä.",
+      da: "Brugervenligt og sikkert, let at folde til lommestørrelse. LoFric® Origo™ er et hydrofilt intermitterende kateter. Det er foldbart til lommestørrelse, diskret og let at have med sig hvor som helst. Vælg mellem indføringsgrebet eller beskyttelseshylster* for at opnå en hygiejnisk indføring. * Tilgængelig med Nelaton og Flexible spidser",
+      no: "Brukervennlig og trygg, kan enkelt brettes og puttes i lommen. LoFric® Origo™ er et hydrofilt intermitterende kateter. Det kan brettes og puttes i lommen, diskret og lett å ta med seg og kan brukes over alt. Velg mellom innføringsgrepet eller den heldekkende og beskyttende innføringshylsen* for en hygienisk innføring. * finnes med Nelaton og Fleksibel tupp",
+    },
+    indications: origoIfu.indications,
+    instructions: origoSteps,
+
+    safety: origoIfu.safety,
+    contraindicationsIntro: origoIfu.contraindicationsIntro,
+    contraindications: origoIfu.contraindications,
+    warningSigns: origoIfu.warningSigns,
+    storage: origoIfu.storage,
   },
   {
     id: "lofric-primo",
