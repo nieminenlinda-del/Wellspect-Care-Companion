@@ -39,36 +39,36 @@ export type ArabicVideosStrings = {
 
 export const arabicVideosStrings: Record<LocaleCode, ArabicVideosStrings> = {
   en: {
-    cardTitle: "Instructional videos in Arabic",
-    cardSubtitle: "فيديوهات إرشادية بالعربية",
+    cardTitle: "Instructional video in Arabic",
+    cardSubtitle: "فيديو إرشادي بالعربية",
     intro:
       "Step-by-step films with Arabic narration. They complement, but do not replace, the instructions for use and the guidance of your healthcare professional.",
     comingSoon: "Video coming soon",
   },
   sv: {
-    cardTitle: "Instruktionsfilmer på arabiska",
-    cardSubtitle: "فيديوهات إرشادية بالعربية",
+    cardTitle: "Instruktionsfilm på arabiska",
+    cardSubtitle: "فيديو إرشادي بالعربية",
     intro:
       "Steg-för-steg-filmer med arabiskt tal. De kompletterar, men ersätter inte, bruksanvisningen och råden från din vårdgivare.",
     comingSoon: "Film kommer snart",
   },
   fi: {
-    cardTitle: "Opastusvideot arabiaksi",
-    cardSubtitle: "فيديوهات إرشادية بالعربية",
+    cardTitle: "Opastusvideo arabiaksi",
+    cardSubtitle: "فيديو إرشادي بالعربية",
     intro:
       "Vaiheittaiset videot arabiankielisellä selostuksella. Ne täydentävät, mutta eivät korvaa käyttöohjetta tai hoitohenkilökunnan neuvoja.",
     comingSoon: "Video tulossa pian",
   },
   da: {
-    cardTitle: "Instruktionsvideoer på arabisk",
-    cardSubtitle: "فيديوهات إرشادية بالعربية",
+    cardTitle: "Instruktionsvideo på arabisk",
+    cardSubtitle: "فيديو إرشادي بالعربية",
     intro:
       "Trin-for-trin film med arabisk tale. De supplerer, men erstatter ikke, brugsanvisningen og din behandlers vejledning.",
     comingSoon: "Video kommer snart",
   },
   no: {
-    cardTitle: "Instruksjonsvideoer på arabisk",
-    cardSubtitle: "فيديوهات إرشادية بالعربية",
+    cardTitle: "Instruksjonsvideo på arabisk",
+    cardSubtitle: "فيديو إرشادي بالعربية",
     intro:
       "Trinnvise filmer med arabisk tale. De supplerer, men erstatter ikke, bruksanvisningen og rådene fra helsepersonell.",
     comingSoon: "Video kommer snart",
