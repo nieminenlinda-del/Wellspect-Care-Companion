@@ -128,8 +128,10 @@ function Index() {
     setActive("contact");
   };
 
+  // The 1px border sits inside min-h-24, so the contact card's two lines
+  // need 2px more. Both cards share that height.
   const secondaryCard =
-    "border-border bg-card focus-visible:ring-primary flex min-h-24 w-full flex-col justify-between rounded-2xl border p-5 text-left shadow-soft transition-colors hover:bg-muted/40 focus-visible:ring-2 focus-visible:outline-none";
+    "border-border bg-card focus-visible:ring-primary flex min-h-[calc(6rem+2px)] w-full flex-col rounded-2xl border p-5 text-left shadow-soft transition-colors hover:bg-muted/40 focus-visible:ring-2 focus-visible:outline-none";
   const learnCard =
     "border-border bg-card focus-visible:ring-primary flex h-full w-full flex-col justify-between overflow-hidden rounded-2xl border p-5 text-left shadow-soft transition-colors hover:bg-muted/40 focus-visible:ring-2 focus-visible:outline-none";
 
@@ -403,47 +405,60 @@ function Index() {
                 )}
                 {showAnatomy && (active === "women" || active === "men") && (
                   <section className="border-border mt-8 border-t pt-6">
-                    <ul className="grid gap-4 sm:grid-cols-2">
-                      <li>
-                        <EcolabelDialog
-                          trigger={
-                            <button type="button" className={secondaryCard}>
-                              <span className="flex items-start gap-3">
-                                <SwanMark className="size-9 shrink-0" />
-                                <span className="text-card-foreground text-lg font-semibold tracking-tight text-balance">
-                                  {eco.cardTitle}
-                                </span>
-                              </span>
-                            </button>
-                          }
-                        />
-                      </li>
-                    </ul>
-                  </section>
-                )}
-                {showBowelAnatomy && (
-                  <div className="mt-8 grid items-stretch sm:grid-cols-2">
-                    <BowelAnatomyDialog
+                    <EcolabelDialog
                       trigger={
-                        <button type="button" className={learnCard}>
-                          <span className="text-card-foreground block text-base font-semibold tracking-tight text-balance">
-                            {bowelAnatomyStrings[locale].button}
-                          </span>
-                          <span className="bg-muted mt-4 flex h-28 w-full items-center justify-center overflow-hidden rounded-xl">
-                            <img
-                              src={publicUrl(categoryFeatures.bowel.image)}
-                              alt=""
-                              className="h-full w-full object-contain"
-                            />
+                        <button type="button" className={`${secondaryCard} justify-center`}>
+                          <span className="flex items-center gap-3">
+                            <SwanMark className="size-9 shrink-0" />
+                            <span className="text-card-foreground min-w-0 text-lg font-semibold tracking-tight text-balance">
+                              {eco.cardTitle}
+                            </span>
                           </span>
                         </button>
                       }
                     />
-                  </div>
+                  </section>
+                )}
+                {showBowelAnatomy && (
+                  <section
+                    className="mt-8"
+                    aria-labelledby={bodyHeading ? "body-education-heading" : undefined}
+                  >
+                    {bodyHeading && (
+                      <h3
+                        id="body-education-heading"
+                        className="text-foreground text-base font-semibold tracking-tight"
+                      >
+                        {bodyHeading}
+                      </h3>
+                    )}
+                    <div className="mt-3 grid items-stretch sm:grid-cols-2">
+                      <BowelAnatomyDialog
+                        trigger={
+                          <button type="button" className={learnCard}>
+                            <span className="text-card-foreground block text-base font-semibold tracking-tight text-balance">
+                              {bowelAnatomyStrings[locale].button}
+                            </span>
+                            <span className="bg-muted mt-4 flex h-28 w-full items-center justify-center overflow-hidden rounded-xl">
+                              <img
+                                src={publicUrl(categoryFeatures.bowel.image)}
+                                alt=""
+                                className="h-full w-full object-contain"
+                              />
+                            </span>
+                          </button>
+                        }
+                      />
+                    </div>
+                  </section>
                 )}
                 {showAssortment && (
                   <section className="border-border mt-10 border-t pt-6">
-                    <button type="button" onClick={openContact} className={secondaryCard}>
+                    <button
+                      type="button"
+                      onClick={openContact}
+                      className={`${secondaryCard} justify-between`}
+                    >
                       <span className="text-card-foreground text-lg font-semibold tracking-tight text-balance">
                         {categoryLabels.contact[locale]}
                       </span>
