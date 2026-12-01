@@ -60,11 +60,14 @@ export function IcHomeVideoCard({
   video,
   className,
   compact = false,
+  uniform = false,
 }: {
   video: IcHomeVideo;
   className: string;
   /** Shorter thumbnail so a category row stays above the product grid on a 1280×800 tablet. */
   compact?: boolean;
+  /** Same title size and thumbnail box as the neighbouring cards in a grid. */
+  uniform?: boolean;
 }) {
   const { locale } = useLocale();
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -85,7 +88,7 @@ export function IcHomeVideoCard({
             <span className="min-w-0">
               <span
                 className={
-                  compact
+                  uniform || compact
                     ? "text-card-foreground block text-base font-semibold tracking-tight text-balance"
                     : "text-card-foreground block text-lg font-semibold tracking-tight text-balance"
                 }
@@ -94,7 +97,7 @@ export function IcHomeVideoCard({
               </span>
               <span
                 className={
-                  compact
+                  uniform || compact
                     ? "text-muted-foreground mt-1 block text-sm"
                     : "text-muted-foreground mt-3 block text-base"
                 }
@@ -103,14 +106,22 @@ export function IcHomeVideoCard({
               </span>
             </span>
           </span>
-          <span className="bg-muted mt-3 block w-fit max-w-full shrink-0 overflow-hidden rounded-xl clinic-landscape:mt-0">
+          <span
+            className={
+              uniform
+                ? "bg-muted mt-4 flex h-28 w-full shrink-0 items-center justify-center overflow-hidden rounded-xl"
+                : "bg-muted mt-3 block w-fit max-w-full shrink-0 overflow-hidden rounded-xl clinic-landscape:mt-0"
+            }
+          >
             <img
               src={publicUrl(video.poster)}
               alt=""
               className={
-                compact
-                  ? "h-auto max-h-24 w-auto max-w-full object-contain clinic-landscape:max-h-20"
-                  : "h-auto max-h-36 w-auto max-w-full object-contain clinic-landscape:max-h-48"
+                uniform
+                  ? "h-full w-full object-contain"
+                  : compact
+                    ? "h-auto max-h-24 w-auto max-w-full object-contain clinic-landscape:max-h-20"
+                    : "h-auto max-h-36 w-auto max-w-full object-contain clinic-landscape:max-h-48"
               }
             />
           </span>

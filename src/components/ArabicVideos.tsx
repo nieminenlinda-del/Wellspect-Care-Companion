@@ -12,9 +12,19 @@ import { arabicVideos, arabicVideosStrings } from "@/data/arabic-videos";
 import { useLocale } from "@/lib/locale";
 import { publicUrl } from "@/lib/public-url";
 
-export function ArabicVideosDialog({ trigger }: { trigger: ReactNode }) {
+export function ArabicVideosDialog({
+  trigger,
+  audience,
+}: {
+  trigger: ReactNode;
+  /** Limit the dialog to the women's or men's film. */
+  audience?: "women" | "men";
+}) {
   const { locale } = useLocale();
   const t = arabicVideosStrings[locale];
+  const videos = audience
+    ? arabicVideos.filter((video) => video.audience === audience)
+    : arabicVideos;
 
   return (
     <Dialog>
@@ -33,7 +43,7 @@ export function ArabicVideosDialog({ trigger }: { trigger: ReactNode }) {
         </DialogHeader>
 
         <ul className="mt-2 grid gap-6">
-          {arabicVideos.map((v) => (
+          {videos.map((v) => (
             <li key={v.titleEn} className="border-border bg-muted/40 rounded-2xl border p-4">
               <div className="bg-card border-border overflow-hidden rounded-xl border">
                 {v.src ? (
