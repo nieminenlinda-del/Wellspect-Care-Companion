@@ -359,44 +359,50 @@ function Index() {
                         </li>
                       )}
                     </ul>
+                    {showAnatomy && (active === "women" || active === "men") && (
+                      <ul className="mt-4 grid gap-4 sm:grid-cols-2">
+                        <li>
+                          <ArabicVideosDialog
+                            audience={active}
+                            trigger={
+                              <button type="button" className={secondaryCard}>
+                                <span className="text-card-foreground text-lg font-semibold tracking-tight text-balance">
+                                  {av.cardTitle}
+                                </span>
+                                <span
+                                  className="text-muted-foreground mt-2 text-base"
+                                  dir="rtl"
+                                  lang="ar"
+                                >
+                                  {av.cardSubtitle}
+                                </span>
+                              </button>
+                            }
+                          />
+                        </li>
+                      </ul>
+                    )}
                   </section>
                 )}
                 {showAnatomy && (active === "women" || active === "men") && (
-                  <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-                    <li>
-                      <ArabicVideosDialog
-                        audience={active}
-                        trigger={
-                          <button type="button" className={secondaryCard}>
-                            <span className="text-card-foreground text-lg font-semibold tracking-tight text-balance">
-                              {av.cardTitle}
-                            </span>
-                            <span
-                              className="text-muted-foreground mt-2 text-base"
-                              dir="rtl"
-                              lang="ar"
-                            >
-                              {av.cardSubtitle}
-                            </span>
-                          </button>
-                        }
-                      />
-                    </li>
-                    <li>
-                      <EcolabelDialog
-                        trigger={
-                          <button type="button" className={secondaryCard}>
-                            <span className="flex items-start gap-3">
-                              <SwanMark className="size-9 shrink-0" />
-                              <span className="text-card-foreground text-lg font-semibold tracking-tight text-balance">
-                                {eco.cardTitle}
+                  <section className="border-border mt-8 border-t pt-6">
+                    <ul className="grid gap-4 sm:grid-cols-2">
+                      <li>
+                        <EcolabelDialog
+                          trigger={
+                            <button type="button" className={secondaryCard}>
+                              <span className="flex items-start gap-3">
+                                <SwanMark className="size-9 shrink-0" />
+                                <span className="text-card-foreground text-lg font-semibold tracking-tight text-balance">
+                                  {eco.cardTitle}
+                                </span>
                               </span>
-                            </span>
-                          </button>
-                        }
-                      />
-                    </li>
-                  </ul>
+                            </button>
+                          }
+                        />
+                      </li>
+                    </ul>
+                  </section>
                 )}
                 {showBowelAnatomy && (
                   <div className="mt-8 grid items-stretch sm:grid-cols-2">
