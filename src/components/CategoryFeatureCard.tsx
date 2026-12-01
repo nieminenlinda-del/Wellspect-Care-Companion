@@ -36,7 +36,7 @@ export function CategoryFeatureCard({
     <button
       type="button"
       onClick={onSelect}
-      className="group focus-visible:ring-primary relative flex h-full min-h-48 w-full flex-row items-stretch overflow-hidden rounded-3xl border bg-card text-left shadow-lift transition-transform duration-300 hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:outline-none active:translate-y-0 md:min-h-[22rem] md:flex-col"
+      className="group focus-visible:ring-primary relative flex h-full min-h-48 w-full flex-row items-stretch overflow-hidden rounded-3xl border bg-card text-left shadow-lift transition-transform duration-300 hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:outline-none active:translate-y-0 clinic-landscape:min-h-[20rem] clinic-landscape:flex-col"
       style={{
         borderColor: `${accent}33`,
         backgroundImage: `linear-gradient(165deg, ${accent}1a 0%, transparent 62%)`,
@@ -68,8 +68,8 @@ export function CategoryFeatureCard({
         </span>
       </span>
       <span
-        className={`flex w-[38%] shrink-0 items-end justify-center pr-3 pb-3 md:w-full md:px-6 ${
-          diagram ? "md:h-52" : "md:h-44"
+        className={`flex w-[38%] shrink-0 items-end justify-center pr-3 pb-3 clinic-landscape:w-full clinic-landscape:px-6 ${
+          diagram ? "clinic-landscape:h-48" : "clinic-landscape:h-40"
         }`}
       >
         <img
@@ -77,8 +77,8 @@ export function CategoryFeatureCard({
           alt=""
           className={
             diagram
-              ? "h-40 w-full object-contain object-center mix-blend-multiply md:h-48"
-              : "h-36 w-full object-contain object-bottom mix-blend-multiply md:h-40"
+              ? "h-40 w-full object-contain object-center mix-blend-multiply clinic-landscape:h-44"
+              : "h-36 w-full object-contain object-bottom mix-blend-multiply clinic-landscape:h-36"
           }
         />
       </span>

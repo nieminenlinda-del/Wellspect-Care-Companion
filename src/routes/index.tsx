@@ -33,8 +33,6 @@ import { ecolabelContent } from "@/data/ecolabel";
 import { publicUrl } from "@/lib/public-url";
 import coast from "@/assets/nordic-coast.webp.asset.json";
 import wellspectLogo from "@/assets/wellspect-logo-white.png.asset.json";
-import lofricLogo from "@/assets/lofric-logo.png.asset.json";
-import navinaLogo from "@/assets/navina-logo-white-hd.png.asset.json";
 
 export const Route = createFileRoute("/")({
   validateSearch: (search: Record<string, unknown>): { category?: string } => {
@@ -73,14 +71,13 @@ function Index() {
   const [active, setActive] = useState<CategoryId | null>(() =>
     categoryOrder.includes(category as CategoryId) ? (category as CategoryId) : null,
   );
+  const [returnTo, setReturnTo] = useState<CategoryId | null>(null);
 
   useEffect(() => {
     if (categoryOrder.includes(category as CategoryId)) {
       setActive(category as CategoryId);
     }
   }, [category]);
-
-  const searching = query.trim() !== "";
 
   const availableProducts = useMemo(
     () => products.filter((product) => isProductAvailable(product, locale)),
@@ -90,28 +87,46 @@ function Index() {
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
     return availableProducts.filter((p) => {
-      const inCategory = searching ? true : p.category === active;
-      const inQuery =
+      if (p.category !== active) return false;
+      return (
         q === "" ||
         p.name.toLowerCase().includes(q) ||
         p.summary[locale].toLowerCase().includes(q) ||
-        p.indications.some((i) => localizedText(i, locale).toLowerCase().includes(q));
-      return inCategory && inQuery;
+        p.indications.some((i) => localizedText(i, locale).toLowerCase().includes(q))
+      );
     });
-  }, [query, active, locale, searching, availableProducts]);
+  }, [query, active, locale, availableProducts]);
 
-  const showCategories = !searching && active === null;
-  const showContact = !searching && active === "contact";
-  const showAnatomy = !searching && (active === "women" || active === "men");
-  const showBowelAnatomy = !searching && active === "bowel";
-  const showAssortment =
-    !searching && (active === "women" || active === "men" || active === "bowel");
-  const icVideos = getIcHomeVideos(locale);
-  const bodyVideos =
-    !searching && (active === "women" || active === "men")
-      ? getBodyEducationVideos(locale, active)
+  const showCategories = active === null;
+  const showContact = active === "contact";
+  const showAnatomy = active === "women" || active === "men";
+  const showBowelAnatomy = active === "bowel";
+  const showAssortment = active === "women" || active === "men" || active === "bowel";
+  const categoryIc =
+    active === "women" || active === "men"
+      ? getIcHomeVideos(locale).filter((video) => video.id === `ic-${active}`)
       : [];
+  const bodyVideos =
+    active === "women" || active === "men" ? getBodyEducationVideos(locale, active) : [];
   const bodyHeading = bodyEducationHeading[locale];
+
+  const goBack = () => {
+    if (active === "contact" && returnTo) {
+      setActive(returnTo);
+      setReturnTo(null);
+      return;
+    }
+    setActive(null);
+    setReturnTo(null);
+    setQuery("");
+  };
+
+  const openContact = () => {
+    if (active === "women" || active === "men" || active === "bowel") {
+      setReturnTo(active);
+    }
+    setActive("contact");
+  };
 
   const secondaryCard =
     "border-border bg-card focus-visible:ring-primary flex min-h-24 w-full flex-col justify-between rounded-2xl border p-5 text-left shadow-soft transition-colors hover:bg-muted/40 focus-visible:ring-2 focus-visible:outline-none";
@@ -137,7 +152,11 @@ function Index() {
           />
         </div>
 
-        <div className="clinic-shell text-primary-foreground pt-4 pb-8 sm:pb-10 clinic-landscape:pb-7">
+        <div
+          className={`clinic-shell text-primary-foreground pt-4 ${
+            showCategories ? "pb-7 sm:pb-8 clinic-landscape:pb-6" : "pb-5"
+          }`}
+        >
           <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
             <div className="min-w-0">
               <img
@@ -149,146 +168,74 @@ function Index() {
             <MarketSelector variant="onDark" />
           </div>
 
-          <div className="mt-6 grid gap-6 clinic-landscape:mt-5 clinic-landscape:grid-cols-[minmax(0,1.25fr)_auto] clinic-landscape:items-end sm:mt-8">
-            <div className="max-w-2xl">
+          {showCategories && (
+            <div className="mt-5 max-w-2xl clinic-landscape:mt-4">
               <h1 className="text-[clamp(1.7rem,3.4vw,2.75rem)] leading-[1.08] font-semibold tracking-tight text-balance">
                 {t.headline}
               </h1>
-              <p className="text-primary-foreground/85 mt-3 text-[clamp(0.9rem,1.35vw,1.125rem)] leading-relaxed text-pretty">
+              <p className="text-primary-foreground/85 mt-2 max-w-xl text-[clamp(0.9rem,1.35vw,1.05rem)] leading-relaxed text-pretty">
                 {t.intro}
               </p>
-              <div className="relative mt-5 max-w-xl">
-                <Search
-                  className="text-muted-foreground pointer-events-none absolute top-1/2 left-5 size-5 -translate-y-1/2"
-                  aria-hidden="true"
-                />
-                <input
-                  type="search"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder={t.searchPlaceholder}
-                  aria-label={t.searchLabel}
-                  className="bg-card/95 text-foreground placeholder:text-muted-foreground focus:ring-primary-foreground/50 min-h-14 w-full rounded-full py-3 pr-12 pl-13 text-base shadow-lift backdrop-blur focus:ring-2 focus:outline-none"
-                />
-                {query !== "" && (
-                  <button
-                    type="button"
-                    onClick={() => setQuery("")}
-                    aria-label={t.clearSearch}
-                    className="text-muted-foreground hover:text-foreground absolute top-1/2 right-3 grid size-11 -translate-y-1/2 place-items-center rounded-full"
-                  >
-                    <X className="size-4" />
-                  </button>
-                )}
-              </div>
             </div>
-            <ul className="flex flex-wrap items-center gap-x-10 gap-y-4 opacity-85 clinic-landscape:justify-end">
-              <li>
-                <img
-                  src={publicUrl(lofricLogo.url)}
-                  alt="LoFric"
-                  className="h-8 w-auto object-contain sm:h-9"
-                  loading="lazy"
-                />
-              </li>
-              <li>
-                <img
-                  src={publicUrl(navinaLogo.url)}
-                  alt="Navina"
-                  className="h-8 w-auto object-contain sm:h-9"
-                  loading="lazy"
-                />
-              </li>
-            </ul>
-          </div>
+          )}
         </div>
       </header>
 
       <main className="clinic-shell pt-8 clinic-landscape:pt-6">
         {showCategories ? (
           <section aria-label={t.categoriesLabel}>
-            <h2 className="text-foreground text-xl font-semibold tracking-tight sm:text-2xl">
-              {t.browseTitle}
-            </h2>
-            <ul className="mt-5 grid gap-4 md:grid-cols-3">
+            <h2 className="sr-only">{t.browseTitle}</h2>
+            <ul className="grid gap-4 clinic-landscape:grid-cols-3">
               {categoryFeatureOrder.map((c) => (
                 <li key={c}>
                   <CategoryFeatureCard
                     feature={categoryFeatures[c]}
                     headline={categoryFeatures[c].headline[locale]}
                     subtitle={categoryFeatures[c].subtitle[locale]}
-                    onSelect={() => setActive(c)}
+                    onSelect={() => {
+                      setQuery("");
+                      setActive(c);
+                    }}
                   />
                 </li>
               ))}
             </ul>
-            {icVideos.length > 0 && (
-              <ul className="mt-4 grid items-stretch gap-4 md:grid-cols-2">
-                {icVideos.map((video) => (
-                  <li key={video.id} className="flex">
-                    <IcHomeVideoCard video={video} className={videoCard} />
-                  </li>
-                ))}
-              </ul>
-            )}
-            <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              <li>
-                <ArabicVideosDialog
-                  trigger={
-                    <button type="button" className={secondaryCard}>
-                      <span className="text-card-foreground text-lg font-semibold tracking-tight text-balance">
-                        {av.cardTitle}
-                      </span>
-                      <span className="text-muted-foreground mt-3 text-base" dir="rtl" lang="ar">
-                        {av.cardSubtitle}
-                      </span>
-                    </button>
-                  }
-                />
-              </li>
-              <li>
-                <EcolabelDialog
-                  trigger={
-                    <button type="button" className={secondaryCard}>
-                      <span className="flex items-start gap-3">
-                        <SwanMark className="size-9 shrink-0" />
-                        <span className="text-card-foreground text-lg font-semibold tracking-tight text-balance">
-                          {eco.cardTitle}
-                        </span>
-                      </span>
-                    </button>
-                  }
-                />
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => setActive("contact")}
-                  className={secondaryCard}
-                >
-                  <span className="text-card-foreground text-lg font-semibold tracking-tight text-balance">
-                    {categoryLabels.contact[locale]}
-                  </span>
-                  <span className="text-muted-foreground mt-3 text-sm">{contact.company}</span>
-                </button>
-              </li>
-            </ul>
-            <HomeDeliveryBanner />
           </section>
         ) : (
           <section>
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <button
-                type="button"
-                onClick={() => {
-                  setActive(null);
-                  setQuery("");
-                }}
-                className={navPillClassName}
-              >
+              <button type="button" onClick={goBack} className={navPillClassName}>
                 <ArrowLeft className="size-4 shrink-0" aria-hidden="true" />
-                <span className="whitespace-nowrap">{t.home}</span>
+                <span className="whitespace-nowrap">
+                  {active === "contact" && returnTo ? categoryLabels[returnTo][locale] : t.home}
+                </span>
               </button>
+              {showAssortment && (
+                <div className="relative min-w-0 flex-1 sm:max-w-sm sm:flex-none">
+                  <Search
+                    className="text-muted-foreground pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2"
+                    aria-hidden="true"
+                  />
+                  <input
+                    type="search"
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    placeholder={t.searchPlaceholder}
+                    aria-label={t.searchLabel}
+                    className="border-border bg-card text-foreground placeholder:text-muted-foreground focus:ring-primary min-h-11 w-full rounded-full border py-2 pr-11 pl-10 text-sm shadow-soft focus:ring-2 focus:outline-none"
+                  />
+                  {query !== "" && (
+                    <button
+                      type="button"
+                      onClick={() => setQuery("")}
+                      aria-label={t.clearSearch}
+                      className="text-muted-foreground hover:text-foreground absolute top-1/2 right-1 grid size-9 -translate-y-1/2 place-items-center rounded-full"
+                    >
+                      <X className="size-4" />
+                    </button>
+                  )}
+                </div>
+              )}
               {!showContact && (
                 <p className="text-muted-foreground text-xs tracking-wide" aria-live="polite">
                   {t.productCount(results.length)}
@@ -296,7 +243,7 @@ function Index() {
               )}
             </div>
 
-            {!searching && active !== null && (
+            {active !== null && active !== "contact" && (
               <h2 className="text-foreground mt-6 text-xl font-semibold tracking-tight sm:text-2xl">
                 {categoryLabels[active][locale]}
               </h2>
@@ -310,7 +257,7 @@ function Index() {
               )
             ) : (
               <>
-                {((bodyVideos.length > 0 && bodyHeading) || showAnatomy) && (
+                {(categoryIc.length > 0 || bodyVideos.length > 0 || showAnatomy) && (
                   <section
                     className="mt-6"
                     aria-labelledby={bodyHeading ? "body-education-heading" : undefined}
@@ -338,8 +285,13 @@ function Index() {
                         />
                       )}
                     </div>
-                    {bodyVideos.length > 0 && (
+                    {(categoryIc.length > 0 || bodyVideos.length > 0) && (
                       <ul className="mt-3 grid items-stretch gap-4 md:grid-cols-2">
+                        {categoryIc.map((video) => (
+                          <li key={video.id} className="flex">
+                            <IcHomeVideoCard video={video} className={videoCard} />
+                          </li>
+                        ))}
                         {bodyVideos.map((video) => (
                           <li key={video.id} className="flex">
                             <IcHomeVideoCard video={video} className={videoCard} compact />
@@ -348,6 +300,43 @@ function Index() {
                       </ul>
                     )}
                   </section>
+                )}
+                {showAnatomy && (active === "women" || active === "men") && (
+                  <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                    <li>
+                      <ArabicVideosDialog
+                        audience={active}
+                        trigger={
+                          <button type="button" className={secondaryCard}>
+                            <span className="text-card-foreground text-lg font-semibold tracking-tight text-balance">
+                              {av.cardTitle}
+                            </span>
+                            <span
+                              className="text-muted-foreground mt-2 text-base"
+                              dir="rtl"
+                              lang="ar"
+                            >
+                              {av.cardSubtitle}
+                            </span>
+                          </button>
+                        }
+                      />
+                    </li>
+                    <li>
+                      <EcolabelDialog
+                        trigger={
+                          <button type="button" className={secondaryCard}>
+                            <span className="flex items-start gap-3">
+                              <SwanMark className="size-9 shrink-0" />
+                              <span className="text-card-foreground text-lg font-semibold tracking-tight text-balance">
+                                {eco.cardTitle}
+                              </span>
+                            </span>
+                          </button>
+                        }
+                      />
+                    </li>
+                  </ul>
                 )}
                 {showBowelAnatomy && (
                   <div className="mt-6 flex flex-wrap items-center justify-end gap-3">
@@ -412,12 +401,23 @@ function Index() {
                     {t.noResults}
                   </p>
                 )}
+                {showAssortment && (
+                  <section className="border-border mt-10 border-t pt-6">
+                    <button type="button" onClick={openContact} className={secondaryCard}>
+                      <span className="text-card-foreground text-lg font-semibold tracking-tight text-balance">
+                        {categoryLabels.contact[locale]}
+                      </span>
+                      <span className="text-muted-foreground mt-2 text-sm">{contact.company}</span>
+                    </button>
+                    <HomeDeliveryBanner />
+                  </section>
+                )}
               </>
             )}
           </section>
         )}
 
-        <div className="mt-12">
+        <div className={showCategories ? "mt-8" : "mt-12"}>
           <DisclaimerCard />
         </div>
       </main>
