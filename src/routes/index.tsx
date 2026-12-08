@@ -31,7 +31,7 @@ import { navPillClassName } from "@/components/NavPill";
 import { ProductImage, ProductTitle } from "@/components/ProductImage";
 import { ecolabelContent } from "@/data/ecolabel";
 import { publicUrl } from "@/lib/public-url";
-import { textMatchesQuery } from "@/lib/product-search";
+import { productMatchesQuery } from "@/lib/product-search";
 import coast from "@/assets/nordic-coast.webp.asset.json";
 import wellspectLogo from "@/assets/wellspect-logo-white.png.asset.json";
 
@@ -97,9 +97,10 @@ function Index() {
       indications: (typeof products)[number]["indications"],
     ) =>
       q === "" ||
-      textMatchesQuery(
-        [name, summary, ...indications.map((item) => localizedText(item, locale))].join("\n"),
+      productMatchesQuery(
         q,
+        name,
+        [summary, ...indications.map((item) => localizedText(item, locale))].join("\n"),
       );
     return availableProducts.filter((p) => {
       if (homeSearch) return matches(p.name, p.summary[locale], p.indications);

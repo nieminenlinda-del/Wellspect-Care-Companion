@@ -7,14 +7,21 @@
  * does not match, so "elle" does not hit "excellent".
  *
  * Some catalog words are names in their own right. Those match only as
- * whole words: "pro" is Elle Pro and Origo Pro, not "protective", "produkt"
- * or "providing", and "insert" is Navina Insert, not "insertion".
+ * whole words, and only in the product name: "pro" is Elle Pro and Origo
+ * Pro, "insert" is Navina Insert, and "sleeve" is LoFric Origo Sleeve.
+ * A summary that merely mentions a sleeve does not count.
  */
 
 const WORD = /[\p{L}\p{N}]+/gu;
 
-/** Product words that must not also match a longer, different word. */
-const WHOLE_WORDS = new Set(["elle", "pro", "insert"]);
+/** Match only as a whole word, not as the start of a longer word. */
+const WHOLE_WORDS = new Set(["elle", "pro", "insert", "sleeve"]);
+
+/**
+ * These words name one product. They are matched on the product name only,
+ * so another product's summary cannot borrow them.
+ */
+const NAME_ONLY = new Set(["elle", "pro", "insert", "sleeve"]);
 
 function words(text: string): string[] {
   return text.toLowerCase().match(WORD) ?? [];
@@ -27,10 +34,17 @@ function wordMatches(token: string, word: string): boolean {
   return true;
 }
 
-/** True when every word in `query` matches `text`. An empty query matches. */
-export function textMatchesQuery(text: string, query: string): boolean {
+/**
+ * True when every word in `query` matches this product. An empty query matches.
+ * `details` is the summary and indications. Name-only words ignore it.
+ */
+export function productMatchesQuery(query: string, name: string, details: string): boolean {
   const tokens = words(query);
   if (tokens.length === 0) return query.trim() === "";
-  const haystack = words(text);
-  return tokens.every((token) => haystack.some((word) => wordMatches(token, word)));
+  const nameWords = words(name);
+  const allWords = words(`${name}\n${details}`);
+  return tokens.every((token) => {
+    const haystack = NAME_ONLY.has(token) ? nameWords : allWords;
+    return haystack.some((word) => wordMatches(token, word));
+  });
 }
