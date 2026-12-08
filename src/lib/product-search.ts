@@ -2,13 +2,19 @@
  * Home and category search.
  *
  * Each query word must match a whole word, or the start of a longer word.
- * That keeps partial names and keywords ("orig" → Origo, "hydro" →
- * hydrophilic, "bladder", "sleeve") and stops a query buried inside an
- * unrelated word. "Elle" used to match LoFric Origo Sleeve because
- * "excellent" contains those letters.
+ * Prefixes keep partial names and clinical stems ("orig" → Origo, "nav" →
+ * Navina, "hydro" → hydrophilic). A query buried inside an unrelated word
+ * does not match, so "elle" does not hit "excellent".
+ *
+ * Some catalog words are names in their own right. Those match only as
+ * whole words: "pro" is Elle Pro and Origo Pro, not "protective", "produkt"
+ * or "providing", and "insert" is Navina Insert, not "insertion".
  */
 
 const WORD = /[\p{L}\p{N}]+/gu;
+
+/** Product words that must not also match a longer, different word. */
+const WHOLE_WORDS = new Set(["elle", "pro", "insert"]);
 
 function words(text: string): string[] {
   return text.toLowerCase().match(WORD) ?? [];
@@ -17,8 +23,7 @@ function words(text: string): string[] {
 function wordMatches(token: string, word: string): boolean {
   if (word === token) return true;
   if (token.length < 3 || !word.startsWith(token)) return false;
-  // The product name is the whole word "Elle". Do not also match "eller".
-  if (token === "elle") return false;
+  if (WHOLE_WORDS.has(token)) return false;
   return true;
 }
 
