@@ -40,14 +40,14 @@ export type ArabicVideosStrings = {
 
 export const arabicVideosStrings: Record<LocaleCode, ArabicVideosStrings> = {
   en: {
-    titles: { women: "IC for women video", men: "IC for men video" },
+    titles: { women: "IC for women video in Arabic", men: "IC for men video in Arabic" },
     cardSubtitle: "فيديو إرشادي بالعربية",
     intro:
       "Step-by-step films with Arabic narration. They complement, but do not replace, the instructions for use and the guidance of your healthcare professional.",
     comingSoon: "Video coming soon",
   },
   sv: {
-    titles: { women: "RIK-film för kvinnor", men: "RIK-film för män" },
+    titles: { women: "RIK-film för kvinnor på arabiska", men: "RIK-film för män på arabiska" },
     cardSubtitle: "فيديو إرشادي بالعربية",
     intro:
       "Steg-för-steg-filmer med arabiskt tal. De kompletterar, men ersätter inte, bruksanvisningen och råden från din vårdgivare.",
@@ -55,8 +55,8 @@ export const arabicVideosStrings: Record<LocaleCode, ArabicVideosStrings> = {
   },
   fi: {
     titles: {
-      women: "Toistokatetrointivideo naisille",
-      men: "Toistokatetrointivideo miehille",
+      women: "Toistokatetrointivideo naisille arabiaksi",
+      men: "Toistokatetrointivideo miehille arabiaksi",
     },
     cardSubtitle: "فيديو إرشادي بالعربية",
     intro:
@@ -64,14 +64,14 @@ export const arabicVideosStrings: Record<LocaleCode, ArabicVideosStrings> = {
     comingSoon: "Video tulossa pian",
   },
   da: {
-    titles: { women: "RIK-video for kvinder", men: "RIK-video for mænd" },
+    titles: { women: "RIK-video for kvinder på arabisk", men: "RIK-video for mænd på arabisk" },
     cardSubtitle: "فيديو إرشادي بالعربية",
     intro:
       "Trin-for-trin film med arabisk tale. De supplerer, men erstatter ikke, brugsanvisningen og din behandlers vejledning.",
     comingSoon: "Video kommer snart",
   },
   no: {
-    titles: { women: "RIK-video for kvinner", men: "RIK-video for menn" },
+    titles: { women: "RIK-video for kvinner på arabisk", men: "RIK-video for menn på arabisk" },
     cardSubtitle: "فيديو إرشادي بالعربية",
     intro:
       "Trinnvise filmer med arabisk tale. De supplerer, men erstatter ikke, bruksanvisningen og rådene fra helsepersonell.",

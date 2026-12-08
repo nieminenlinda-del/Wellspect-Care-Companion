@@ -31,6 +31,7 @@ import { navPillClassName } from "@/components/NavPill";
 import { ProductImage, ProductTitle } from "@/components/ProductImage";
 import { ecolabelContent } from "@/data/ecolabel";
 import { publicUrl } from "@/lib/public-url";
+import { textMatchesQuery } from "@/lib/product-search";
 import coast from "@/assets/nordic-coast.webp.asset.json";
 import wellspectLogo from "@/assets/wellspect-logo-white.png.asset.json";
 
@@ -96,9 +97,10 @@ function Index() {
       indications: (typeof products)[number]["indications"],
     ) =>
       q === "" ||
-      name.toLowerCase().includes(q) ||
-      summary.toLowerCase().includes(q) ||
-      indications.some((i) => localizedText(i, locale).toLowerCase().includes(q));
+      textMatchesQuery(
+        [name, summary, ...indications.map((item) => localizedText(item, locale))].join("\n"),
+        q,
+      );
     return availableProducts.filter((p) => {
       if (homeSearch) return matches(p.name, p.summary[locale], p.indications);
       if (p.category !== active) return false;
@@ -453,12 +455,12 @@ function Index() {
                       </h3>
                     )}
                     <ul className="mt-3 grid items-stretch gap-4 md:grid-cols-2">
-                      {categoryIc.map((video) => (
+                      {bodyVideos.map((video) => (
                         <li key={video.id} className="flex">
                           <IcHomeVideoCard video={video} className={learnCard} uniform />
                         </li>
                       ))}
-                      {bodyVideos.map((video) => (
+                      {categoryIc.map((video) => (
                         <li key={video.id} className="flex">
                           <IcHomeVideoCard video={video} className={learnCard} uniform />
                         </li>
