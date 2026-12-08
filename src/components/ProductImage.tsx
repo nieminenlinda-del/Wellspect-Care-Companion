@@ -38,11 +38,10 @@ export function ProductImage({
  * has no wordmark of its own (LoFric Origo + “Sleeve”).
  *
  * `logoClassName` sets the logo height via font-size (1em). “Sleeve” is
- * matched to “Origo” in the wordmark beside it. That word’s cap is 186/315
- * of the image and its stem is 26/186 of the cap (about 0.14). Montserrat
- * Medium (500) has that same stem-to-cap ratio; SemiBold draws Sleeve
- * heavier than Origo. The suffix stays 0.894em so its cap and baseline still
- * meet Origo’s, and the colour is Origo’s #758cc6.
+ * lighter than the Origo word beside it: weight 420 and colour #7793cb.
+ * Weight 480 still drew as heavy as Origo; 420 is the thinner cut. The
+ * Origo wordmark artwork is not recoloured. The suffix stays 0.894em so its
+ * cap and baseline still meet Origo’s.
  */
 export function ProductTitle({
   name,
@@ -72,8 +71,8 @@ export function ProductTitle({
           className="leading-none tracking-normal whitespace-nowrap"
           style={{
             fontSize: "0.894em",
-            fontWeight: 500,
-            color: "#758cc6",
+            fontWeight: 420,
+            color: "#7793cb",
             // 1em here is the suffix font-size. Lift the line box so the
             // alphabetic baseline meets Origo’s.
             marginBottom: "calc(0.14634em / 0.894 - 0.155em)",
