@@ -39,9 +39,9 @@ export function ProductImage({
  *
  * `logoClassName` sets the logo height via font-size (1em). “Sleeve” is
  * lighter than the Origo word beside it: weight 420 and colour #7793cb.
- * Weight 480 still drew as heavy as Origo; 420 is the thinner cut. The
- * Origo wordmark artwork is not recoloured. The suffix stays 0.894em so its
- * cap and baseline still meet Origo’s.
+ * The suffix is 0.832em so the capital S matches the capital O in the
+ * wordmark. The Origo artwork is not recoloured. The margin keeps Sleeve’s
+ * baseline on Origo’s.
  */
 export function ProductTitle({
   name,
@@ -70,12 +70,13 @@ export function ProductTitle({
         <span
           className="leading-none tracking-normal whitespace-nowrap"
           style={{
-            fontSize: "0.894em",
+            fontSize: "0.832em",
             fontWeight: 420,
             color: "#7793cb",
-            // 1em here is the suffix font-size. Lift the line box so the
-            // alphabetic baseline meets Origo’s.
-            marginBottom: "calc(0.14634em / 0.894 - 0.155em)",
+            // 1em here is the suffix font-size. The extra lift puts Sleeve’s
+            // baseline on the Origo wordmark, whose cap sits higher in the
+            // SVG than the 18/123 figure measured on the Pro logo.
+            marginBottom: "calc(0.14634em / 0.832 - 0.102em)",
           }}
         >
           {logoSuffix}
