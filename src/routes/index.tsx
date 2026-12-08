@@ -5,7 +5,6 @@ import {
   categoryLabels,
   categoryOrder,
   isProductAvailable,
-  localizedText,
   products,
   type CategoryId,
 } from "@/data/products";
@@ -21,7 +20,12 @@ import { AnatomyDialog, BowelAnatomyDialog } from "@/components/AnatomyDialog";
 import { anatomyStrings } from "@/data/anatomy";
 import { bowelAnatomyStrings } from "@/data/bowel-anatomy";
 import { arabicVideos, arabicVideosStrings } from "@/data/arabic-videos";
-import { bladderFeature, categoryFeatures } from "@/data/category-features";
+import {
+  bladderFeature,
+  bladderSearchTerms,
+  bowelSearchTerms,
+  categoryFeatures,
+} from "@/data/category-features";
 import { getIcHomeVideos } from "@/data/ic-home-videos";
 import { bodyEducationHeading, getBodyEducationVideos } from "@/data/body-education-videos";
 import { CategoryFeatureCard } from "@/components/CategoryFeatureCard";
@@ -91,21 +95,21 @@ function Index() {
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const matches = (
-      name: string,
-      summary: string,
-      indications: (typeof products)[number]["indications"],
-    ) =>
-      q === "" ||
-      productMatchesQuery(
-        q,
-        name,
-        [summary, ...indications.map((item) => localizedText(item, locale))].join("\n"),
-      );
-    return availableProducts.filter((p) => {
-      if (homeSearch) return matches(p.name, p.summary[locale], p.indications);
-      if (p.category !== active) return false;
-      return matches(p.name, p.summary[locale], p.indications);
+    const matches = (product: (typeof products)[number]) => {
+      if (q === "") return true;
+      const badge = categoryLabels[product.category][locale];
+      const section =
+        product.category === "bowel"
+          ? `${categoryFeatures.bowel.headline[locale]}\n${bowelSearchTerms[locale]}`
+          : product.category === "women" || product.category === "men"
+            ? `${bladderFeature.headline[locale]}\n${bladderSearchTerms[locale]}`
+            : "";
+      return productMatchesQuery(q, product.name, `${badge}\n${section}`);
+    };
+    return availableProducts.filter((product) => {
+      if (homeSearch) return matches(product);
+      if (product.category !== active) return false;
+      return matches(product);
     });
   }, [query, active, locale, availableProducts, homeSearch]);
 

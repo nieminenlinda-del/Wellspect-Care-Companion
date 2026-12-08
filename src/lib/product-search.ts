@@ -1,15 +1,17 @@
 /**
- * Home and category search.
+ * Search for the product cards.
  *
- * Each query word must match a whole word, or the start of a longer word.
- * Prefixes keep partial names and clinical stems ("orig" → Origo, "nav" →
- * Navina, "hydro" → hydrophilic). A query buried inside an unrelated word
- * does not match, so "elle" does not hit "excellent".
+ * A card shows the product name and a short intended-use label, so those
+ * are the only fields searched. The summary and indications stay off the
+ * card and out of the query.
  *
- * Some catalog words are names in their own right. Those match only as
- * whole words, and only in the product name: "pro" is Elle Pro and Origo
- * Pro, "insert" is Navina Insert, and "sleeve" is LoFric Origo Sleeve.
- * A summary that merely mentions a sleeve does not count.
+ * Each query word must match a whole word, or the start of a longer word
+ * ("orig" → Origo, "nav" → Navina, "hydro" → Hydro-Kit). A query buried
+ * inside an unrelated word does not match.
+ *
+ * Elle, Pro, Insert, and Sleeve are product names. They match only as whole
+ * words in the product name, so "pro" is the Pro products and "sleeve" is
+ * LoFric Origo Sleeve.
  */
 
 const WORD = /[\p{L}\p{N}]+/gu;
@@ -17,10 +19,7 @@ const WORD = /[\p{L}\p{N}]+/gu;
 /** Match only as a whole word, not as the start of a longer word. */
 const WHOLE_WORDS = new Set(["elle", "pro", "insert", "sleeve"]);
 
-/**
- * These words name one product. They are matched on the product name only,
- * so another product's summary cannot borrow them.
- */
+/** These words name one product, so another product's purpose text cannot borrow them. */
 const NAME_ONLY = new Set(["elle", "pro", "insert", "sleeve"]);
 
 function words(text: string): string[] {
@@ -36,15 +35,16 @@ function wordMatches(token: string, word: string): boolean {
 
 /**
  * True when every word in `query` matches this product. An empty query matches.
- * `details` is the summary and indications. Name-only words ignore it.
+ * `purpose` is the visible intended use: the category badge and the home
+ * section title, such as "IC – women" and "LoFric bladder management".
  */
-export function productMatchesQuery(query: string, name: string, details: string): boolean {
+export function productMatchesQuery(query: string, name: string, purpose: string): boolean {
   const tokens = words(query);
   if (tokens.length === 0) return query.trim() === "";
   const nameWords = words(name);
-  const allWords = words(`${name}\n${details}`);
+  const visibleWords = words(`${name}\n${purpose}`);
   return tokens.every((token) => {
-    const haystack = NAME_ONLY.has(token) ? nameWords : allWords;
+    const haystack = NAME_ONLY.has(token) ? nameWords : visibleWords;
     return haystack.some((word) => wordMatches(token, word));
   });
 }
