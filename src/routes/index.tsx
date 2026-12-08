@@ -21,7 +21,7 @@ import { AnatomyDialog, BowelAnatomyDialog } from "@/components/AnatomyDialog";
 import { anatomyStrings } from "@/data/anatomy";
 import { bowelAnatomyStrings } from "@/data/bowel-anatomy";
 import { arabicVideos, arabicVideosStrings } from "@/data/arabic-videos";
-import { categoryFeatureOrder, categoryFeatures } from "@/data/category-features";
+import { bladderFeature, categoryFeatures } from "@/data/category-features";
 import { getIcHomeVideos } from "@/data/ic-home-videos";
 import { bodyEducationHeading, getBodyEducationVideos } from "@/data/body-education-videos";
 import { CategoryFeatureCard } from "@/components/CategoryFeatureCard";
@@ -31,6 +31,7 @@ import { navPillClassName } from "@/components/NavPill";
 import { ProductImage, ProductTitle } from "@/components/ProductImage";
 import { ecolabelContent } from "@/data/ecolabel";
 import { publicUrl } from "@/lib/public-url";
+import { textMatchesQuery } from "@/lib/product-search";
 import coast from "@/assets/nordic-coast.webp.asset.json";
 import wellspectLogo from "@/assets/wellspect-logo-white.png.asset.json";
 
@@ -72,6 +73,7 @@ function Index() {
     categoryOrder.includes(category as CategoryId) ? (category as CategoryId) : null,
   );
   const [returnTo, setReturnTo] = useState<CategoryId | null>(null);
+  const [hub, setHub] = useState<null | "bladder">(null);
 
   useEffect(() => {
     if (categoryOrder.includes(category as CategoryId)) {
@@ -84,20 +86,30 @@ function Index() {
     [locale],
   );
 
+  const onHome = active === null && hub === null;
+  const homeSearch = onHome && query.trim() !== "";
+
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return availableProducts.filter((p) => {
-      if (p.category !== active) return false;
-      return (
-        q === "" ||
-        p.name.toLowerCase().includes(q) ||
-        p.summary[locale].toLowerCase().includes(q) ||
-        p.indications.some((i) => localizedText(i, locale).toLowerCase().includes(q))
+    const matches = (
+      name: string,
+      summary: string,
+      indications: (typeof products)[number]["indications"],
+    ) =>
+      q === "" ||
+      textMatchesQuery(
+        [name, summary, ...indications.map((item) => localizedText(item, locale))].join("\n"),
+        q,
       );
+    return availableProducts.filter((p) => {
+      if (homeSearch) return matches(p.name, p.summary[locale], p.indications);
+      if (p.category !== active) return false;
+      return matches(p.name, p.summary[locale], p.indications);
     });
-  }, [query, active, locale, availableProducts]);
+  }, [query, active, locale, availableProducts, homeSearch]);
 
-  const showCategories = active === null;
+  const showHome = onHome && !homeSearch;
+  const showBladderHub = active === null && hub === "bladder";
   const showContact = active === "contact";
   const showAnatomy = active === "women" || active === "men";
   const showBowelAnatomy = active === "bowel";
@@ -116,7 +128,13 @@ function Index() {
       setReturnTo(null);
       return;
     }
+    if (active !== null && hub === "bladder") {
+      setActive(null);
+      setQuery("");
+      return;
+    }
     setActive(null);
+    setHub(null);
     setReturnTo(null);
     setQuery("");
   };
@@ -156,7 +174,7 @@ function Index() {
 
         <div
           className={`clinic-shell text-primary-foreground pt-4 ${
-            showCategories ? "pb-7 sm:pb-8 clinic-landscape:pb-6" : "pb-5"
+            onHome ? "pb-7 sm:pb-8 clinic-landscape:pb-6" : "pb-5"
           }`}
         >
           <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
@@ -170,7 +188,7 @@ function Index() {
             <MarketSelector variant="onDark" />
           </div>
 
-          {showCategories && (
+          {onHome && (
             <div className="mt-5 max-w-2xl clinic-landscape:mt-4">
               <h1 className="text-[clamp(1.7rem,3.4vw,2.75rem)] leading-[1.08] font-semibold tracking-tight text-balance">
                 {t.headline}
@@ -178,17 +196,120 @@ function Index() {
               <p className="text-primary-foreground/85 mt-2 max-w-xl text-[clamp(0.9rem,1.35vw,1.05rem)] leading-relaxed text-pretty">
                 {t.intro}
               </p>
+              <div className="relative mt-5 max-w-xl">
+                <Search
+                  className="text-muted-foreground pointer-events-none absolute top-1/2 left-5 size-5 -translate-y-1/2"
+                  aria-hidden="true"
+                />
+                <input
+                  type="search"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder={t.searchPlaceholder}
+                  aria-label={t.searchLabel}
+                  className="bg-card/95 text-foreground placeholder:text-muted-foreground focus:ring-primary-foreground/50 min-h-14 w-full rounded-full py-3 pr-12 pl-13 text-base shadow-lift backdrop-blur focus:ring-2 focus:outline-none"
+                />
+                {query !== "" && (
+                  <button
+                    type="button"
+                    onClick={() => setQuery("")}
+                    aria-label={t.clearSearch}
+                    className="text-muted-foreground hover:text-foreground absolute top-1/2 right-3 grid size-11 -translate-y-1/2 place-items-center rounded-full"
+                  >
+                    <X className="size-4" />
+                  </button>
+                )}
+              </div>
             </div>
           )}
         </div>
       </header>
 
       <main className="clinic-shell pt-8 clinic-landscape:pt-6">
-        {showCategories ? (
+        {showHome ? (
           <section aria-label={t.categoriesLabel}>
             <h2 className="sr-only">{t.browseTitle}</h2>
-            <ul className="grid gap-4 clinic-landscape:grid-cols-3">
-              {categoryFeatureOrder.map((c) => (
+            <ul className="grid gap-4 md:grid-cols-2">
+              <li>
+                <CategoryFeatureCard
+                  feature={bladderFeature}
+                  headline={bladderFeature.headline[locale]}
+                  subtitle={bladderFeature.subtitle[locale]}
+                  onSelect={() => {
+                    setQuery("");
+                    setHub("bladder");
+                  }}
+                />
+              </li>
+              <li>
+                <CategoryFeatureCard
+                  feature={categoryFeatures.bowel}
+                  headline={categoryFeatures.bowel.headline[locale]}
+                  subtitle={categoryFeatures.bowel.subtitle[locale]}
+                  onSelect={() => {
+                    setQuery("");
+                    setHub(null);
+                    setActive("bowel");
+                  }}
+                />
+              </li>
+            </ul>
+          </section>
+        ) : homeSearch ? (
+          <section aria-label={t.searchLabel}>
+            <p className="text-muted-foreground text-xs tracking-wide" aria-live="polite">
+              {t.productCount(results.length)}
+            </p>
+            <ul className="mt-3 grid gap-4 sm:grid-cols-2 clinic-landscape:grid-cols-3 lg:grid-cols-3">
+              {results.map((p) => (
+                <li key={p.id}>
+                  <Link
+                    to="/product/$id"
+                    params={{ id: p.id }}
+                    className="group border-border bg-card hover:border-primary/40 focus-visible:ring-primary flex h-full flex-col rounded-3xl border p-6 shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift focus-visible:ring-2 focus-visible:outline-none active:translate-y-0 active:scale-[0.99]"
+                  >
+                    <span className="bg-secondary text-secondary-foreground inline-flex w-fit items-center rounded-full px-3 py-1 text-[11px] font-medium">
+                      {categoryLabels[p.category][locale]}
+                    </span>
+                    <ProductImage src={p.image} name={p.name} className="mt-5 aspect-[4/3]" />
+                    <h3
+                      className="text-card-foreground mt-5 flex-1 text-xl font-semibold tracking-tight"
+                      aria-label={p.name}
+                    >
+                      <ProductTitle
+                        name={p.name}
+                        logo={p.logo}
+                        logoSuffix={p.logoSuffix}
+                        logoClassName="text-[1.75rem] sm:text-[2rem]"
+                        loading="lazy"
+                      />
+                    </h3>
+                    {p.nordicEcolabel && (
+                      <span className="text-success-foreground bg-success/12 mt-5 inline-flex w-fit items-center rounded-full px-2.5 py-1 text-[11px] font-medium">
+                        {eco.name}
+                      </span>
+                    )}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            {results.length === 0 && (
+              <p className="text-muted-foreground border-border mt-6 rounded-3xl border border-dashed p-10 text-center text-sm">
+                {t.noResults}
+              </p>
+            )}
+          </section>
+        ) : showBladderHub ? (
+          <section>
+            <button type="button" onClick={goBack} className={navPillClassName}>
+              <ArrowLeft className="size-4 shrink-0" aria-hidden="true" />
+              <span className="whitespace-nowrap">{t.home}</span>
+            </button>
+            <h2 className="text-foreground mt-6 text-xl font-semibold tracking-tight sm:text-2xl">
+              {bladderFeature.headline[locale]}
+            </h2>
+            <ul className="mt-6 grid gap-4 md:grid-cols-2">
+              {(["women", "men"] as const).map((c) => (
                 <li key={c}>
                   <CategoryFeatureCard
                     feature={categoryFeatures[c]}
@@ -202,6 +323,16 @@ function Index() {
                 </li>
               ))}
             </ul>
+            <h3 className="text-foreground mt-8 text-base font-semibold tracking-tight">
+              {t.icIntroHeading}
+            </h3>
+            <ul className="mt-3 grid gap-4 sm:grid-cols-2">
+              {getIcHomeVideos(locale).map((video) => (
+                <li key={video.id}>
+                  <IcHomeVideoCard video={video} compact className={learnCard} />
+                </li>
+              ))}
+            </ul>
           </section>
         ) : (
           <section>
@@ -209,7 +340,11 @@ function Index() {
               <button type="button" onClick={goBack} className={navPillClassName}>
                 <ArrowLeft className="size-4 shrink-0" aria-hidden="true" />
                 <span className="whitespace-nowrap">
-                  {active === "contact" && returnTo ? categoryLabels[returnTo][locale] : t.home}
+                  {active === "contact" && returnTo
+                    ? categoryLabels[returnTo][locale]
+                    : active !== null && hub === "bladder"
+                      ? bladderFeature.headline[locale]
+                      : t.home}
                 </span>
               </button>
               {showAssortment && (
@@ -320,12 +455,12 @@ function Index() {
                       </h3>
                     )}
                     <ul className="mt-3 grid items-stretch gap-4 md:grid-cols-2">
-                      {categoryIc.map((video) => (
+                      {bodyVideos.map((video) => (
                         <li key={video.id} className="flex">
                           <IcHomeVideoCard video={video} className={learnCard} uniform />
                         </li>
                       ))}
-                      {bodyVideos.map((video) => (
+                      {categoryIc.map((video) => (
                         <li key={video.id} className="flex">
                           <IcHomeVideoCard video={video} className={learnCard} uniform />
                         </li>
@@ -374,7 +509,7 @@ function Index() {
                                   </span>
                                   <span className="min-w-0">
                                     <span className="text-card-foreground block text-base font-semibold tracking-tight text-balance">
-                                      {av.cardTitle}
+                                      {active === "women" ? av.titles.women : av.titles.men}
                                     </span>
                                     <span
                                       className="text-muted-foreground mt-1 block text-sm"
@@ -472,7 +607,7 @@ function Index() {
           </section>
         )}
 
-        <div className={showCategories ? "mt-8" : "mt-12"}>
+        <div className={showHome || showBladderHub || homeSearch ? "mt-8" : "mt-12"}>
           <DisclaimerCard />
         </div>
       </main>

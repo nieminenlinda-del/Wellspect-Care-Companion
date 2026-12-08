@@ -374,7 +374,7 @@ const femaleGroupsNo: AnatomyStrings["femaleGroups"] = [
 
 export const anatomyStrings: Record<LocaleCode, AnatomyStrings> = {
   en: {
-    button: "Urinary anatomy",
+    button: "Urinary anatomy overview",
     reference: "View anatomical reference",
     titles: { female: "Female urinary anatomy", male: "Male urinary anatomy" },
     subtitles: {
@@ -404,7 +404,7 @@ export const anatomyStrings: Record<LocaleCode, AnatomyStrings> = {
     },
   },
   sv: {
-    button: "Urinvägarnas anatomi",
+    button: "Översikt av urinvägarnas anatomi",
     reference: "Visa anatomisk referens",
     titles: { female: "Kvinnlig urinvägsanatomi", male: "Manlig urinvägsanatomi" },
     subtitles: { female: "Översikt för blåsskötsel", male: "Översikt för blåsskötsel" },
@@ -430,7 +430,7 @@ export const anatomyStrings: Record<LocaleCode, AnatomyStrings> = {
     },
   },
   fi: {
-    button: "Virtsateiden anatomia",
+    button: "Yleiskuva virtsateiden anatomiasta",
     reference: "Näytä anatominen kuva",
     titles: { female: "Naisen virtsateiden anatomia", male: "Miehen virtsateiden anatomia" },
     subtitles: { female: "Yleiskuva rakon hoitoon", male: "Yleiskuva rakon hoitoon" },
@@ -456,7 +456,7 @@ export const anatomyStrings: Record<LocaleCode, AnatomyStrings> = {
     },
   },
   da: {
-    button: "Urinvejenes anatomi",
+    button: "Overblik over urinvejenes anatomi",
     reference: "Se anatomisk reference",
     titles: { female: "Kvindelig urinvejsanatomi", male: "Mandlig urinvejsanatomi" },
     subtitles: { female: "Overblik til blærepleje", male: "Overblik til blærepleje" },
@@ -483,7 +483,7 @@ export const anatomyStrings: Record<LocaleCode, AnatomyStrings> = {
     },
   },
   no: {
-    button: "Urinveienes anatomi",
+    button: "Oversikt over urinveienes anatomi",
     reference: "Se anatomisk referanse",
     titles: { female: "Kvinnelig urinveisanatomi", male: "Mannlig urinveisanatomi" },
     subtitles: { female: "Oversikt for blærebehandling", male: "Oversikt for blærebehandling" },
