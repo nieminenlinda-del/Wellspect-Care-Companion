@@ -94,8 +94,8 @@ export const categoryFeatures: Record<FeatureId, CategoryFeature> = {
 export const categoryFeatureOrder: FeatureId[] = ["women", "men", "bowel"];
 
 /**
- * Home hub for both LoFric IC sections. The picture is kidneys, ureters and
- * bladder only, in the blue from the supplied illustration.
+ * Home hub for both LoFric IC sections. Artwork is the two existing anatomy
+ * drawings, side by side.
  */
 export const bladderFeature: CategoryFeature = {
   headline: {
@@ -112,7 +112,8 @@ export const bladderFeature: CategoryFeature = {
     da: "LoFric til kvinder og LoFric til mænd",
     no: "LoFric for kvinner og LoFric for menn",
   },
-  image: "/media/bladder-anatomy-card.png",
+  image: categoryFeatures.women.image,
+  images: [categoryFeatures.women.image, categoryFeatures.men.image],
   diagram: true,
   accent: "#3e4c96",
 };
