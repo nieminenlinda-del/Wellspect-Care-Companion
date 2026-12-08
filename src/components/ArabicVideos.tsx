@@ -32,7 +32,9 @@ export function ArabicVideosDialog({
       <DialogContent className="max-h-[min(88dvh,52rem)] overflow-y-auto rounded-3xl sm:max-w-2xl clinic-landscape:max-w-3xl">
         <DialogHeader>
           <div className="min-w-0 text-left">
-            <DialogTitle className="text-xl tracking-tight">{t.cardTitle}</DialogTitle>
+            <DialogTitle className="text-xl tracking-tight">
+              {audience ? t.titles[audience] : t.titles.women}
+            </DialogTitle>
             <p className="text-muted-foreground mt-0.5 text-base" dir="rtl" lang="ar">
               {t.cardSubtitle}
             </p>

@@ -22,33 +22,36 @@ export const bodyEducationHeading: Partial<Record<LocaleCode, string>> = {
 };
 
 const urinaryTitle: Record<LocaleCode, { female: string; male: string }> = {
-  en: { female: "Female Urinary System", male: "Male Urinary System" },
+  en: { female: "Female Urinary System video", male: "Male Urinary System video" },
   sv: {
-    female: "Hur kvinnans urinvägar fungerar",
-    male: "Hur mannens urinvägar fungerar",
+    female: "Hur kvinnans urinvägar fungerar – film",
+    male: "Hur mannens urinvägar fungerar – film",
   },
   da: {
-    female: "Sådan fungerer dit urinvejssystem - For kvinder",
-    male: "Sådan fungerer dit urinvejssystem - For mænd",
+    female: "Sådan fungerer dit urinvejssystem - For kvinder – video",
+    male: "Sådan fungerer dit urinvejssystem - For mænd – video",
   },
-  fi: { female: "Virtsatiet - Naiset", male: "Virtsatiet - Miehet" },
+  fi: { female: "Virtsatiet - Naiset – video", male: "Virtsatiet - Miehet – video" },
   no: {
-    female: "Hvordan urinveiene dine fungerer – For kvinner",
-    male: "Hvordan urinveiene dine fungerer – For menn",
+    female: "Hvordan urinveiene dine fungerer – For kvinner – video",
+    male: "Hvordan urinveiene dine fungerer – For menn – video",
   },
 };
 
 const bladderTitle: Record<LocaleCode, { female: string; male: string }> = {
-  en: { female: "Bladder Control", male: "Bladder Control" },
-  sv: { female: "Blåskontroll för kvinnor", male: "Blåskontroll för män" },
+  en: { female: "Bladder Control video", male: "Bladder Control video" },
+  sv: { female: "Blåskontroll för kvinnor – film", male: "Blåskontroll för män – film" },
   da: {
-    female: "Sådan kontrolleres din blære - For kvinder",
-    male: "Hvordan din blære kontrolleres - For mænd",
+    female: "Sådan kontrolleres din blære - For kvinder – video",
+    male: "Hvordan din blære kontrolleres - For mænd – video",
   },
-  fi: { female: "Virtsarakon hallinta - Naiset", male: "Virtsarakon hallinta - Miehet" },
+  fi: {
+    female: "Virtsarakon hallinta - Naiset – video",
+    male: "Virtsarakon hallinta - Miehet – video",
+  },
   no: {
-    female: "Hvordan blæren din kontrolleres – For kvinner",
-    male: "Hvordan blæren din kontrolleres – For menn",
+    female: "Hvordan blæren din kontrolleres – For kvinner – video",
+    male: "Hvordan blæren din kontrolleres – For menn – video",
   },
 };
 

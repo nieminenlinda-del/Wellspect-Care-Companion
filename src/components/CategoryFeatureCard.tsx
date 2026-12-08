@@ -31,7 +31,8 @@ export function CategoryFeatureCard({
   subtitle: string;
   onSelect: () => void;
 }) {
-  const { accent, figure, image, diagram } = feature;
+  const { accent, figure, image, images, diagram } = feature;
+  const pictures = images && images.length > 0 ? images : [image];
   return (
     <button
       type="button"
@@ -72,15 +73,18 @@ export function CategoryFeatureCard({
           diagram ? "clinic-landscape:h-48" : "clinic-landscape:h-40"
         }`}
       >
-        <img
-          src={publicUrl(image)}
-          alt=""
-          className={
-            diagram
-              ? "h-40 w-full object-contain object-center mix-blend-multiply clinic-landscape:h-44"
-              : "h-36 w-full object-contain object-bottom mix-blend-multiply clinic-landscape:h-36"
-          }
-        />
+        {pictures.map((src) => (
+          <img
+            key={src}
+            src={publicUrl(src)}
+            alt=""
+            className={
+              diagram
+                ? "h-40 w-full object-contain object-center mix-blend-multiply clinic-landscape:h-44"
+                : "h-36 w-full object-contain object-bottom mix-blend-multiply clinic-landscape:h-36"
+            }
+          />
+        ))}
       </span>
     </button>
   );

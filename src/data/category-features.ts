@@ -10,6 +10,11 @@ export type CategoryFeature = {
   subtitle: FeatureCopy;
   /** Packshot or clean anatomy illustration already shipped with the app. */
   image: string;
+  /**
+   * Extra drawings shown beside `image`. The bladder hub uses the existing
+   * women's and men's anatomy cards together.
+   */
+  images?: string[];
   /** Accent measured from an existing brand asset. */
   accent: string;
   figure?: "female" | "male";
@@ -87,6 +92,31 @@ export const categoryFeatures: Record<FeatureId, CategoryFeature> = {
 };
 
 export const categoryFeatureOrder: FeatureId[] = ["women", "men", "bowel"];
+
+/**
+ * Home hub for both LoFric IC sections. Artwork is the two existing anatomy
+ * drawings, not a new illustration.
+ */
+export const bladderFeature: CategoryFeature = {
+  headline: {
+    en: "LoFric bladder management",
+    sv: "LoFric blåsskötsel",
+    fi: "LoFric-rakonhoito",
+    da: "LoFric blærepleje",
+    no: "LoFric blærebehandling",
+  },
+  subtitle: {
+    en: "LoFric for women and LoFric for men",
+    sv: "LoFric för kvinnor och LoFric för män",
+    fi: "LoFric naisille ja LoFric miehille",
+    da: "LoFric til kvinder og LoFric til mænd",
+    no: "LoFric for kvinner og LoFric for menn",
+  },
+  image: categoryFeatures.women.image,
+  images: [categoryFeatures.women.image, categoryFeatures.men.image],
+  diagram: true,
+  accent: "#3e4c96",
+};
 
 /** Descriptive headline used on the home cards and on “Back to …”. */
 export function categoryHeadline(category: CategoryId, locale: LocaleCode): string {

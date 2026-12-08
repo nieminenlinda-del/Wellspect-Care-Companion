@@ -32,35 +32,35 @@ const icHomeVideos: Array<{
     id: "ic-women",
     videoByLocale: {
       en: {
-        title: "Introduction to IC for women",
+        title: "Introduction to IC for women video",
         src: "/media/ic-video-2.mp4",
         poster: womenPoster,
         duration: "3:29",
         captions: { en: "/media/ic-video-2-en.vtt" },
       },
       sv: {
-        title: "Introduktion till RIK för kvinnor",
+        title: "Introduktion till RIK för kvinnor – film",
         // Swedish subtitles are burned in.
         src: "/media/ic-video-women-sv.mp4",
         poster: womenPoster,
         duration: "3:29",
       },
       da: {
-        title: "Introduktion til RIK for kvinder",
+        title: "Introduktion til RIK for kvinder – video",
         // Danish subtitles are burned in.
         src: "/media/ic-video-women-da.mp4",
         poster: womenPoster,
         duration: "3:29",
       },
       fi: {
-        title: "Johdanto toistokatetrointiin naisille",
+        title: "Johdanto toistokatetrointiin naisille – video",
         // Finnish subtitles are burned in.
         src: "/media/ic-video-women-fi.mp4",
         poster: womenPoster,
         duration: "3:29",
       },
       no: {
-        title: "Introduksjon til RIK for kvinner",
+        title: "Introduksjon til RIK for kvinner – video",
         // Norwegian subtitles are burned in.
         src: "/media/ic-video-women-no.mp4",
         poster: womenPoster,
@@ -72,35 +72,35 @@ const icHomeVideos: Array<{
     id: "ic-men",
     videoByLocale: {
       en: {
-        title: "Introduction to IC for men",
+        title: "Introduction to IC for men video",
         src: "/media/ic-video-1.mp4",
         poster: menPoster,
         duration: "3:18",
         captions: { en: "/media/ic-video-1-en.vtt" },
       },
       sv: {
-        title: "Introduktion till RIK för män",
+        title: "Introduktion till RIK för män – film",
         // Swedish subtitles are burned in.
         src: "/media/ic-video-men-sv.mp4",
         poster: menPoster,
         duration: "3:18",
       },
       da: {
-        title: "Introduktion til RIK for mænd",
+        title: "Introduktion til RIK for mænd – video",
         // Danish subtitles are burned in.
         src: "/media/ic-video-men-da.mp4",
         poster: menPoster,
         duration: "3:18",
       },
       fi: {
-        title: "Johdanto toistokatetrointiin miehille",
+        title: "Johdanto toistokatetrointiin miehille – video",
         // Finnish subtitles are burned in.
         src: "/media/ic-video-men-fi.mp4",
         poster: menPoster,
         duration: "3:18",
       },
       no: {
-        title: "Introduksjon til RIK for menn",
+        title: "Introduksjon til RIK for menn – video",
         // Norwegian subtitles are burned in.
         src: "/media/ic-video-men-no.mp4",
         poster: menPoster,
