@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowLeft, Play, Search, X } from "lucide-react";
+import { ArrowLeft, BookOpen, Play, Search, X } from "lucide-react";
 import {
   categoryLabels,
   categoryOrder,
@@ -35,7 +35,10 @@ import { navPillClassName } from "@/components/NavPill";
 import { ProductImage, ProductTitle } from "@/components/ProductImage";
 import { ecolabelContent } from "@/data/ecolabel";
 import { publicUrl } from "@/lib/public-url";
-import { productMatchesQuery } from "@/lib/product-search";
+import { isGuideQuery, productMatchesQuery } from "@/lib/product-search";
+import { getSearchGuides } from "@/data/brochure-qr";
+import { guidePagesFor } from "@/data/guide-pages";
+import { GuideViewer } from "@/components/GuideViewer";
 import coast from "@/assets/nordic-coast.webp.asset.json";
 import wellspectLogo from "@/assets/wellspect-logo-white.png.asset.json";
 
@@ -112,6 +115,9 @@ function Index() {
       return matches(product);
     });
   }, [query, active, locale, availableProducts, homeSearch]);
+
+  const guideSearch = homeSearch && isGuideQuery(query);
+  const guides = useMemo(() => (guideSearch ? getSearchGuides(locale) : []), [guideSearch, locale]);
 
   const showHome = onHome && !homeSearch;
   const showBladderHub = active === null && hub === "bladder";
@@ -262,6 +268,53 @@ function Index() {
           </section>
         ) : homeSearch ? (
           <section aria-label={t.searchLabel}>
+            {guideSearch ? (
+              <>
+                <h2 className="text-foreground text-xl font-semibold tracking-tight">
+                  {t.downloadableGuides}
+                </h2>
+                <ul className="mt-4 grid gap-4 sm:grid-cols-2 clinic-landscape:grid-cols-3 lg:grid-cols-3">
+                  {guides.map((guide) => {
+                    const pages = guidePagesFor(locale, guide.id);
+                    return (
+                      <li key={guide.id}>
+                        <GuideViewer
+                          title={guide.detail ?? guide.label}
+                          pages={pages}
+                          trigger={
+                            <button
+                              type="button"
+                              className="border-border bg-card hover:border-primary/40 focus-visible:ring-primary flex h-full w-full flex-col rounded-3xl border p-6 text-left shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift focus-visible:ring-2 focus-visible:outline-none"
+                            >
+                              <span className="bg-secondary text-secondary-foreground inline-flex w-fit items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium">
+                                <BookOpen className="size-3.5" aria-hidden="true" />
+                                {t.readGuide}
+                              </span>
+                              <span className="mt-5 flex h-40 items-center justify-center">
+                                <img
+                                  src={publicUrl(guide.cover ?? guide.image)}
+                                  alt=""
+                                  className="max-h-full max-w-full object-contain"
+                                />
+                              </span>
+                              <span className="text-card-foreground mt-5 text-xl font-semibold tracking-tight text-balance">
+                                {guide.label}
+                              </span>
+                              {guide.detail && (
+                                <span className="text-muted-foreground mt-2 text-sm leading-snug text-balance">
+                                  {guide.detail}
+                                </span>
+                              )}
+                            </button>
+                          }
+                        />
+                      </li>
+                    );
+                  })}
+                </ul>
+              </>
+            ) : (
+              <>
             <p className="text-muted-foreground text-xs tracking-wide" aria-live="polite">
               {t.productCount(results.length)}
             </p>
@@ -302,6 +355,8 @@ function Index() {
               <p className="text-muted-foreground border-border mt-6 rounded-3xl border border-dashed p-10 text-center text-sm">
                 {t.noResults}
               </p>
+            )}
+              </>
             )}
           </section>
         ) : showBladderHub ? (

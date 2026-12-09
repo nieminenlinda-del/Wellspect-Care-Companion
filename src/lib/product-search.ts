@@ -16,6 +16,15 @@
 
 const WORD = /[\p{L}\p{N}]+/gu;
 
+/** Queries that list the downloadable guides instead of product cards. */
+const GUIDE_QUERIES = new Set(["guide", "guides", "guider", "oppaat"]);
+
+/** True when the query is only a request for the guides. */
+export function isGuideQuery(query: string): boolean {
+  const tokens = words(query);
+  return tokens.length > 0 && tokens.every((token) => GUIDE_QUERIES.has(token));
+}
+
 /** Match only as a whole word, not as the start of a longer word. */
 const WHOLE_WORDS = new Set(["elle", "pro", "insert", "sleeve"]);
 
