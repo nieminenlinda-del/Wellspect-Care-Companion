@@ -71,7 +71,7 @@ export const categoryFeatures: Record<FeatureId, CategoryFeature> = {
   },
   bowel: {
     headline: {
-      en: "Navina bowel care",
+      en: "Navina bowel management",
       sv: "Navina tarmskötsel",
       fi: "Navina suolen hallinta",
       da: "Navina tarmpleje",

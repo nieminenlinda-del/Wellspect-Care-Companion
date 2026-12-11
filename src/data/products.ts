@@ -112,7 +112,7 @@ export const categoryLabels: Record<CategoryId, Localized> = {
     no: "RIK – menn",
   },
   bowel: {
-    en: "Bowel care",
+    en: "Bowel management",
     sv: "Tarmskötsel",
     fi: "Suolen hallinta",
     da: "Tarmpleje",

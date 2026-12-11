@@ -53,13 +53,13 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Browse Wellspect LoFric bladder management and Navina bowel care products with step-by-step usage, safety notices and warning signs, in Nordic languages and English.",
+          "Browse Wellspect LoFric bladder management and Navina bowel management products with step-by-step usage, safety notices and warning signs, in Nordic languages and English.",
       },
       { property: "og:title", content: "Wellspect Care Companion — LoFric and Navina Guidance" },
       {
         property: "og:description",
         content:
-          "Touch-friendly product guidance for LoFric catheters and Navina bowel care, with market and language selection.",
+          "Touch-friendly product guidance for LoFric catheters and Navina bowel management, with market and language selection.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
