@@ -16,8 +16,11 @@
 
 const WORD = /[\p{L}\p{N}]+/gu;
 
-/** Queries that list the downloadable guides instead of product cards. */
-const GUIDE_QUERIES = new Set(["guide", "guides", "guider", "oppaat"]);
+/**
+ * Queries that list the downloadable guides instead of product cards.
+ * Finnish step-by-step guides match the singular "opas" and the plural "oppaat".
+ */
+const GUIDE_QUERIES = new Set(["guide", "guides", "guider", "opas", "oppaat"]);
 
 /** True when the query is only a request for the guides. */
 export function isGuideQuery(query: string): boolean {
