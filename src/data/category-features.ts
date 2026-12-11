@@ -122,7 +122,7 @@ export const bladderFeature: CategoryFeature = {
   headline: {
     en: "LoFric bladder management",
     sv: "LoFric blåsskötsel",
-    fi: "LoFric-rakonhoito",
+    fi: "LoFric virtsarakon hallinta",
     da: "LoFric blærepleje",
     no: "LoFric blærebehandling",
   },
