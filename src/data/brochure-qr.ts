@@ -1,5 +1,6 @@
 import type { LocaleCode } from "@/lib/locale";
 import { uiStrings } from "@/data/ui-strings";
+import { guidePagesFor } from "@/data/guide-pages";
 
 /**
  * Locale-specific brochure QR codes (wellspect.qrd.by short URLs).
@@ -287,6 +288,24 @@ function guideTitle(id: BrochureId, locale: LocaleCode, fallback: string): strin
 /** Category-grid order: CIC women, CIC men, then the Navina TAI guide. */
 const homeBrochureIds: BrochureId[] = ["cic-women", "cic-men", "tai"];
 
+/** Every downloadable guide, in a stable order. A locale omits the ones it does not have. */
+const allBrochureIds: BrochureId[] = [
+  "cic-women",
+  "cic-men",
+  "elle",
+  "elle-pro",
+  "origo-pro",
+  "origo-sleeve",
+  "tai",
+];
+
+const stepGuideNames: Partial<Record<BrochureId, string>> = {
+  elle: "LoFric Elle",
+  "elle-pro": "LoFric Elle Pro",
+  "origo-pro": "LoFric Origo Pro",
+  "origo-sleeve": "LoFric Origo Sleeve",
+};
+
 export function getBrochureQr(id: BrochureId, locale: LocaleCode): BrochureQrCode | undefined {
   return brochureCatalog[locale]?.[id];
 }
@@ -307,6 +326,28 @@ function resolve(
     detail: detail && detail !== label ? detail : undefined,
     cover: brochureCovers[locale]?.[id],
   };
+}
+
+/**
+ * Every downloadable guide that this language can open in the in-app viewer.
+ * A locale without the QR, or without rendered pages, is skipped.
+ */
+export function getSearchGuides(locale: LocaleCode): ResolvedBrochure[] {
+  const t = uiStrings[locale];
+  return allBrochureIds.flatMap((id) => {
+    if (guidePagesFor(locale, id).length === 0) return [];
+    const productName = stepGuideNames[id];
+    const label = productName
+      ? productName
+      : id === "cic-women"
+        ? t.brochureCicWomen
+        : id === "cic-men"
+          ? t.brochureCicMen
+          : t.brochureTai;
+    const detail = guideTitle(id, locale, productName ? t.brochurePdfGuide : t.brochureLifeWithNavina);
+    const card = resolve(id, locale, label, detail);
+    return card ? [card] : [];
+  });
 }
 
 /** Brochure QR cards for the home category grid. Missing assets are skipped. */

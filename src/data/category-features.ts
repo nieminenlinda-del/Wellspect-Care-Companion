@@ -94,6 +94,27 @@ export const categoryFeatures: Record<FeatureId, CategoryFeature> = {
 export const categoryFeatureOrder: FeatureId[] = ["women", "men", "bowel"];
 
 /**
+ * Everyday intended-use words for search. Compounds such as blåsskötsel do
+ * not start with the plain word blåsa, and rakonhoito does not start with
+ * rakko, so those stems are listed on their own.
+ */
+export const bladderSearchTerms: FeatureCopy = {
+  en: "bladder",
+  sv: "blåsa blåsskötsel",
+  fi: "rakko rakonhoito",
+  da: "blære blærepleje",
+  no: "blære blærebehandling",
+};
+
+export const bowelSearchTerms: FeatureCopy = {
+  en: "bowel",
+  sv: "tarm tarmskötsel",
+  fi: "suoli suolen",
+  da: "tarm tarmpleje",
+  no: "tarm tarmomsorg",
+};
+
+/**
  * Home hub for both LoFric IC sections. Artwork is the two existing anatomy
  * drawings, side by side.
  */
