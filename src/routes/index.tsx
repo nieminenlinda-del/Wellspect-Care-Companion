@@ -20,12 +20,7 @@ import { AnatomyDialog, BowelAnatomyDialog } from "@/components/AnatomyDialog";
 import { anatomyStrings } from "@/data/anatomy";
 import { bowelAnatomyStrings } from "@/data/bowel-anatomy";
 import { arabicVideos, arabicVideosStrings } from "@/data/arabic-videos";
-import {
-  bladderFeature,
-  bladderSearchTerms,
-  bowelSearchTerms,
-  categoryFeatures,
-} from "@/data/category-features";
+import { bladderFeature, categoryFeatures } from "@/data/category-features";
 import { getIcHomeVideos } from "@/data/ic-home-videos";
 import { bodyEducationHeading, getBodyEducationVideos } from "@/data/body-education-videos";
 import { CategoryFeatureCard } from "@/components/CategoryFeatureCard";
@@ -35,8 +30,12 @@ import { navPillClassName } from "@/components/NavPill";
 import { ProductImage, ProductTitle } from "@/components/ProductImage";
 import { ecolabelContent } from "@/data/ecolabel";
 import { publicUrl } from "@/lib/public-url";
-import { isGuideQuery, productMatchesQuery } from "@/lib/product-search";
-import { getSearchGuides } from "@/data/brochure-qr";
+import {
+  guideCardsForHomeSearch,
+  homeProductPurpose,
+  showsHomeGuideCards,
+} from "@/lib/home-search";
+import { productMatchesQuery } from "@/lib/product-search";
 import { guidePagesFor } from "@/data/guide-pages";
 import { GuideViewer } from "@/components/GuideViewer";
 import coast from "@/assets/nordic-coast.webp.asset.json";
@@ -100,14 +99,7 @@ function Index() {
     const q = query.trim().toLowerCase();
     const matches = (product: (typeof products)[number]) => {
       if (q === "") return true;
-      const badge = categoryLabels[product.category][locale];
-      const section =
-        product.category === "bowel"
-          ? `${categoryFeatures.bowel.headline[locale]}\n${bowelSearchTerms[locale]}`
-          : product.category === "women" || product.category === "men"
-            ? `${bladderFeature.headline[locale]}\n${bladderSearchTerms[locale]}`
-            : "";
-      return productMatchesQuery(q, product.name, `${badge}\n${section}`);
+      return productMatchesQuery(q, product.name, homeProductPurpose(product.category, locale));
     };
     return availableProducts.filter((product) => {
       if (homeSearch) return matches(product);
@@ -116,8 +108,11 @@ function Index() {
     });
   }, [query, active, locale, availableProducts, homeSearch]);
 
-  const guideSearch = homeSearch && isGuideQuery(query);
-  const guides = useMemo(() => (guideSearch ? getSearchGuides(locale) : []), [guideSearch, locale]);
+  const guideSearch = showsHomeGuideCards(query, onHome);
+  const guides = useMemo(
+    () => guideCardsForHomeSearch(query, locale, onHome),
+    [query, locale, onHome],
+  );
 
   const showHome = onHome && !homeSearch;
   const showBladderHub = active === null && hub === "bladder";
