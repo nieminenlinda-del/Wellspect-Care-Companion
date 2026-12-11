@@ -156,7 +156,10 @@ describe("existing search behavior", () => {
   it("keeps Finnish bladder and bowel words on the visible purpose text", () => {
     expect(homeProductPurpose("women", "fi")).toContain("Toistokatetrointi – naiset");
     expect(homeProductPurpose("women", "fi")).toContain("rakko");
-    expect(homeProductPurpose("men", "fi")).toContain("LoFric-rakonhoito");
+    expect(homeProductPurpose("women", "fi")).toContain("rakonhoito");
+    expect(homeProductPurpose("men", "fi")).toContain("LoFric virtsarakon hallinta");
+    expect(homeProductPurpose("men", "fi")).toContain("rakko");
+    expect(homeProductPurpose("men", "fi")).toContain("rakonhoito");
     expect(homeProductPurpose("bowel", "fi")).toContain("Suolen hallinta");
     expect(homeProductPurpose("bowel", "fi")).toContain("suoli");
     expect(homeProductPurpose("bowel", "en")).toContain("Bowel management");
