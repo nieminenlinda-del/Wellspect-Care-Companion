@@ -41,7 +41,7 @@ export const bowelAnatomyStrings: Record<LocaleCode, BowelAnatomyCopy> = {
   en: {
     button: "Bowel anatomy",
     title: "Bowel anatomy",
-    subtitle: "Overview for bowel care",
+    subtitle: "Overview for bowel management",
     intro: "A simple picture of the colon and the rectum.",
     labels: ["Ascending colon", "Transverse colon", "Descending colon", "Sigmoid colon", "Rectum"],
     footnote:

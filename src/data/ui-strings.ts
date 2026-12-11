@@ -66,9 +66,9 @@ export type UIStrings = {
 
 const en: UIStrings = {
   brandTagline: "A real difference",
-  headline: "Bladder and bowel care",
+  headline: "Bladder and bowel management",
   intro:
-    "Explore Wellspect's LoFric bladder management and Navina bowel care products, with step-by-step guidance for safe everyday use.",
+    "Explore Wellspect's LoFric bladder management and Navina bowel management products, with step-by-step guidance for safe everyday use.",
   searchPlaceholder: "Search products or needs",
   searchLabel: "Search products",
   clearSearch: "Clear search",
