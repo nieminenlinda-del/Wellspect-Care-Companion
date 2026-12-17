@@ -186,6 +186,21 @@
   }
 }
 
+/*
+ * Chromium paints a native clear glyph on input[type=search]
+ * (::-webkit-search-cancel-button) beside the app's own clear button.
+ * This rule stays outside @layer so it overrides that built-in control.
+ * The styled button stays.
+ */
+input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
 @utility glass {
   background: color-mix(in oklab, var(--card) 72%, transparent);
   backdrop-filter: blur(18px) saturate(150%);
