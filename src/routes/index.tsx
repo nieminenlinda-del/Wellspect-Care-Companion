@@ -7,6 +7,7 @@ import {
   isProductAvailable,
   products,
   type CategoryId,
+  type Product,
 } from "@/data/products";
 import { contactInfo } from "@/data/contact";
 import { uiStrings } from "@/data/ui-strings";
@@ -14,7 +15,7 @@ import { useLocale } from "@/lib/locale";
 import { ContactDetails, EnglishContactSection } from "@/components/ContactSection";
 import { DisclaimerCard } from "@/components/MedicalDisclaimer";
 import { MarketSelector } from "@/components/MarketSelector";
-import { EcolabelDialog, SwanMark } from "@/components/NordicEcolabel";
+import { EcolabelDialog, SwanMark, SwanSymbol } from "@/components/NordicEcolabel";
 import { ArabicVideosDialog } from "@/components/ArabicVideos";
 import { AnatomyDialog, BowelAnatomyDialog } from "@/components/AnatomyDialog";
 import { anatomyStrings } from "@/data/anatomy";
@@ -72,6 +73,55 @@ export const Route = createFileRoute("/")({
   }),
   component: Index,
 });
+
+function ProductCard({ product }: { product: Product }) {
+  const { locale } = useLocale();
+  const title = (
+    <h3
+      className={`text-card-foreground text-xl font-semibold tracking-tight ${
+        product.nordicEcolabel ? "max-w-full shrink-0 leading-none" : "mt-5 flex-1"
+      }`}
+      aria-label={product.name}
+    >
+      <ProductTitle
+        name={product.name}
+        logoClassName="text-[1.75rem] sm:text-[2rem]"
+        loading="lazy"
+        {...(product.logo !== undefined ? { logo: product.logo } : {})}
+        {...(product.logoSuffix !== undefined ? { logoSuffix: product.logoSuffix } : {})}
+      />
+    </h3>
+  );
+
+  return (
+    <li>
+      <Link
+        to="/product/$id"
+        params={{ id: product.id }}
+        className="group border-border bg-card hover:border-primary/40 focus-visible:ring-primary flex h-full flex-col rounded-3xl border p-6 shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift focus-visible:ring-2 focus-visible:outline-none active:translate-y-0 active:scale-[0.99]"
+      >
+        <span className="bg-secondary text-secondary-foreground inline-flex w-fit items-center rounded-full px-3 py-1 text-[11px] font-medium">
+          {categoryLabels[product.category][locale]}
+        </span>
+        <ProductImage src={product.image} name={product.name} className="mt-5 aspect-[4/3]" />
+        {product.nordicEcolabel ? (
+          <div className="mt-5 flex items-center gap-3">
+            {title}
+            {/*
+              One size on every ecolabel card. 2.5rem is the widest the
+              symbol can be beside LoFric Origo Sleeve (the widest wordmark)
+              in the 3-column tablet grid at the 80rem shell, with the
+              wordmark left at its normal size.
+            */}
+            <SwanSymbol className="ml-auto block h-auto w-10 shrink-0" />
+          </div>
+        ) : (
+          title
+        )}
+      </Link>
+    </li>
+  );
+}
 
 function Index() {
   const { locale } = useLocale();
@@ -357,35 +407,7 @@ function Index() {
                 </p>
                 <ul className="mt-3 grid gap-4 sm:grid-cols-2 clinic-landscape:grid-cols-3 lg:grid-cols-3">
                   {results.map((p) => (
-                    <li key={p.id}>
-                      <Link
-                        to="/product/$id"
-                        params={{ id: p.id }}
-                        className="group border-border bg-card hover:border-primary/40 focus-visible:ring-primary flex h-full flex-col rounded-3xl border p-6 shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift focus-visible:ring-2 focus-visible:outline-none active:translate-y-0 active:scale-[0.99]"
-                      >
-                        <span className="bg-secondary text-secondary-foreground inline-flex w-fit items-center rounded-full px-3 py-1 text-[11px] font-medium">
-                          {categoryLabels[p.category][locale]}
-                        </span>
-                        <ProductImage src={p.image} name={p.name} className="mt-5 aspect-[4/3]" />
-                        <h3
-                          className="text-card-foreground mt-5 flex-1 text-xl font-semibold tracking-tight"
-                          aria-label={p.name}
-                        >
-                          <ProductTitle
-                            name={p.name}
-                            logo={p.logo}
-                            logoSuffix={p.logoSuffix}
-                            logoClassName="text-[1.75rem] sm:text-[2rem]"
-                            loading="lazy"
-                          />
-                        </h3>
-                        {p.nordicEcolabel && (
-                          <span className="text-success-foreground bg-success/12 mt-5 inline-flex w-fit items-center rounded-full px-2.5 py-1 text-[11px] font-medium">
-                            {eco.name}
-                          </span>
-                        )}
-                      </Link>
-                    </li>
+                    <ProductCard key={p.id} product={p} />
                   ))}
                 </ul>
                 {results.length === 0 && (
@@ -498,38 +520,7 @@ function Index() {
                 )}
                 <ul className="mt-3 grid gap-4 sm:grid-cols-2 clinic-landscape:grid-cols-3 lg:grid-cols-3">
                   {results.map((p) => (
-                    <li key={p.id}>
-                      <Link
-                        to="/product/$id"
-                        params={{ id: p.id }}
-                        className="group border-border bg-card hover:border-primary/40 focus-visible:ring-primary flex h-full flex-col rounded-3xl border p-6 shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift focus-visible:ring-2 focus-visible:outline-none active:translate-y-0 active:scale-[0.99]"
-                      >
-                        <span className="bg-secondary text-secondary-foreground inline-flex w-fit items-center rounded-full px-3 py-1 text-[11px] font-medium">
-                          {categoryLabels[p.category][locale]}
-                        </span>
-
-                        <ProductImage src={p.image} name={p.name} className="mt-5 aspect-[4/3]" />
-
-                        <h3
-                          className="text-card-foreground mt-5 flex-1 text-xl font-semibold tracking-tight"
-                          aria-label={p.name}
-                        >
-                          <ProductTitle
-                            name={p.name}
-                            logo={p.logo}
-                            logoSuffix={p.logoSuffix}
-                            logoClassName="text-[1.75rem] sm:text-[2rem]"
-                            loading="lazy"
-                          />
-                        </h3>
-
-                        {p.nordicEcolabel && (
-                          <span className="text-success-foreground bg-success/12 mt-5 inline-flex w-fit items-center rounded-full px-2.5 py-1 text-[11px] font-medium">
-                            {eco.name}
-                          </span>
-                        )}
-                      </Link>
-                    </li>
+                    <ProductCard key={p.id} product={p} />
                   ))}
                 </ul>
 
