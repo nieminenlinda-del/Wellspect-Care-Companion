@@ -250,6 +250,12 @@ describe("step-by-step guide search", () => {
     ["fi", "vaiheittain"],
     ["fi", "vaihe vaiheelta"],
     ["fi", "vaiheittaiset"],
+    ["fi", "pika"],
+    ["fi", "pikaopas"],
+    ["fi", "pikaoppaat"],
+    ["fi", "pikaohje"],
+    ["fi", "pikaohjeet"],
+    ["fi", "PIKAOPAS"],
     ["da", "trin"],
     ["da", "trin-for-trin"],
     ["da", "trin for trin"],
@@ -285,6 +291,30 @@ describe("step-by-step guide search", () => {
       "Toistokatetrointi – naiset",
     );
     expect(finnish.find((guide) => guide.id === "navina-classic")?.detail).toBe("Suolen hallinta");
+
+    const quick = stepGuidesForHomeSearch("pikaopas", "fi", true);
+    expect(quick.map((guide) => guide.id)).toEqual(finnish.map((guide) => guide.id));
+    expect(quick.find((guide) => guide.id === "lofric-elle")?.detail).toBe(
+      "Toistokatetrointi – naiset",
+    );
+    expect(showsHomeGuideCards("pikaopas", true)).toBe(false);
+    expect(guideCardsForHomeSearch("pikaopas", "fi", true)).toEqual([]);
+    expect(showsHomeGuideCards("opas", true)).toBe(true);
+    expect(showsHomeStepCards("opas", true)).toBe(false);
+    expect(showsHomeGuideCards("oppaat", true)).toBe(true);
+    expect(showsHomeStepCards("oppaat", true)).toBe(false);
+    expect(guideCardsForHomeSearch("opas", "fi", true).map((guide) => guide.id)).toEqual(
+      FINNISH_GUIDE_IDS,
+    );
+    expect(stepGuidesForHomeSearch("opas", "fi", true)).toEqual([]);
+    expect(stepGuidesForHomeSearch("oppaat", "fi", true)).toEqual([]);
+    for (const market of ["en", "sv", "fi", "da", "no"] as const) {
+      expect(matchingProductIds("pika", market)).toEqual([]);
+      expect(matchingProductIds("pikaopas", market)).toEqual([]);
+      expect(matchingProductIds("pikaoppaat", market)).toEqual([]);
+      expect(matchingProductIds("pikaohje", market)).toEqual([]);
+      expect(matchingProductIds("pikaohjeet", market)).toEqual([]);
+    }
 
     const swedish = stepGuidesForHomeSearch("steg-för-steg", "sv", true);
     expect(swedish.find((guide) => guide.id === "lofric-elle")?.detail).toBe("RIK – kvinnor");

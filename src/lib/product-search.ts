@@ -39,6 +39,12 @@ const STEP_PHRASES: SearchPhrase[] = [
   // Finnish stepwise, from the guide wording and "Vaiheittaiset"
   { compact: "vaiheittain" },
   { compact: "vaiheittaiset" },
+  // Finnish quick guide. "pikaopas" contains "opas", but the brochure search
+  // is only the whole words "opas" and "oppaat". "pika" matches once that
+  // word is complete, and so do pikaopas, pikaoppaat, pikaohje, and pikaohjeet.
+  { compact: "pikaopas", minPrefix: "pika".length },
+  { compact: "pikaoppaat", minPrefix: "pika".length },
+  { compact: "pikaohjeet", minPrefix: "pika".length },
   // Danish: trin, trin-for-trin, trin for trin, plus trinvis / trinvise
   { compact: "trinfortrin", minPrefix: "trin".length },
   { compact: "trinvis" },

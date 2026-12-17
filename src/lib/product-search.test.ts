@@ -74,6 +74,32 @@ describe("isStepQuery", () => {
   );
 
   it.each([
+    "pika",
+    "pikaopas",
+    "pikaoppaat",
+    "pikaohje",
+    "pikaohjeet",
+    "PIKAOPAS",
+    "  pikaopas.  ",
+    "pika opas",
+  ])("matches Finnish quick-guide %j as a step guide, not a brochure", (query) => {
+    expect(isStepQuery(query)).toBe(true);
+    expect(isGuideQuery(query)).toBe(false);
+    expect(isVideoQuery(query)).toBe(false);
+  });
+
+  it("keeps plain opas and oppaat on the downloadable brochures", () => {
+    expect(isGuideQuery("opas")).toBe(true);
+    expect(isStepQuery("opas")).toBe(false);
+    expect(isGuideQuery("oppaat")).toBe(true);
+    expect(isStepQuery("oppaat")).toBe(false);
+    expect(isGuideQuery("käyttöopas")).toBe(false);
+    expect(isStepQuery("käyttöopas")).toBe(false);
+    expect(isStepQuery("pik")).toBe(false);
+    expect(isStepQuery("pika lofric")).toBe(false);
+  });
+
+  it.each([
     "trin",
     "trin-f",
     "trin-for-trin",
