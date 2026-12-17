@@ -10,7 +10,29 @@ import {
 import { ecolabelContent, getEcolabelQr, swanLicenseNumber } from "@/data/ecolabel";
 import { useLocale } from "@/lib/locale";
 import swanAsset from "@/assets/nordic-swan-ecolabel.png.asset.json";
+import swanSymbol from "@/assets/nordic-swan-ecolabel-symbol.png";
 import { publicUrl } from "@/lib/public-url";
+
+/**
+ * Official Nordic Swan Ecolabel symbol for product cards.
+ * Positive RGB mark, transparent background, official green #009a44.
+ * The white swan is part of the mark and is not knocked out.
+ * Source file UK_Swan_A_POS_RGB.png from the product logo package at
+ * https://www.nordic-swan-ecolabel.org/how-to-apply/regulations-guidelines-logos/logos-and-guidelines/
+ */
+export function SwanSymbol({ className = "" }: { className?: string }) {
+  const { locale } = useLocale();
+  return (
+    <img
+      src={swanSymbol}
+      alt={ecolabelContent[locale].name}
+      width={1000}
+      height={903}
+      loading="lazy"
+      className={`object-contain ${className}`}
+    />
+  );
+}
 
 export function SwanMark({ className = "size-10" }: { className?: string }) {
   const { locale } = useLocale();
