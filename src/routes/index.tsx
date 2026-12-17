@@ -73,7 +73,7 @@ function ProductCard({ product }: { product: Product }) {
   const title = (
     <h3
       className={`text-card-foreground text-xl font-semibold tracking-tight ${
-        product.nordicEcolabel ? "max-w-full shrink-0" : "mt-5 flex-1"
+        product.nordicEcolabel ? "max-w-full shrink-0 leading-none" : "mt-5 flex-1"
       }`}
       aria-label={product.name}
     >
@@ -101,10 +101,13 @@ function ProductCard({ product }: { product: Product }) {
         {product.nordicEcolabel ? (
           <div className="mt-5 flex items-center gap-3">
             {title}
-            {/* Remaining width beside the wordmark. The wordmark does not shrink. */}
-            <div className="flex min-w-0 flex-1 justify-end">
-              <SwanSymbol className="block h-auto w-full max-w-full object-right" />
-            </div>
+            {/*
+              One size on every ecolabel card. 2.5rem is the widest the
+              symbol can be beside LoFric Origo Sleeve (the widest wordmark)
+              in the 3-column tablet grid at the 80rem shell, with the
+              wordmark left at its normal size.
+            */}
+            <SwanSymbol className="ml-auto block h-auto w-10 shrink-0" />
           </div>
         ) : (
           title
