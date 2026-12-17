@@ -28,7 +28,7 @@ const appliesTo =
 export const ecolabelContent: Record<LocaleCode, EcolabelContent> = {
   en: {
     name: "Nordic Swan Ecolabel",
-    cardTitle: "Nordic Ecolabel",
+    cardTitle: "Nordic Swan Ecolabel",
     badge: "Nordic Swan Ecolabel certified",
     heading: "Environment",
     paragraphs: [
