@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowLeft, BookOpen, Play, Search, X } from "lucide-react";
+import { ArrowLeft, BookOpen, Images, Play, Search, X } from "lucide-react";
 import {
   categoryLabels,
   categoryOrder,
@@ -35,10 +35,16 @@ import {
   guideCardsForHomeSearch,
   homeProductPurpose,
   showsHomeGuideCards,
+  showsHomeStepCards,
+  showsHomeVideoCards,
+  stepGuidesForHomeSearch,
+  videoCardsForHomeSearch,
+  type HomeStepGuide,
 } from "@/lib/home-search";
 import { productMatchesQuery } from "@/lib/product-search";
 import { guidePagesFor } from "@/data/guide-pages";
 import { GuideViewer } from "@/components/GuideViewer";
+import { ImageGuideDialog } from "@/components/ImageGuideDialog";
 import coast from "@/assets/nordic-coast.webp.asset.json";
 import wellspectLogo from "@/assets/wellspect-logo-white.png.asset.json";
 
@@ -159,8 +165,18 @@ function Index() {
   }, [query, active, locale, availableProducts, homeSearch]);
 
   const guideSearch = showsHomeGuideCards(query, onHome);
+  const stepSearch = showsHomeStepCards(query, onHome);
+  const videoSearch = showsHomeVideoCards(query, onHome);
   const guides = useMemo(
     () => guideCardsForHomeSearch(query, locale, onHome),
+    [query, locale, onHome],
+  );
+  const stepGuides = useMemo(
+    () => stepGuidesForHomeSearch(query, locale, onHome),
+    [query, locale, onHome],
+  );
+  const searchVideos = useMemo(
+    () => videoCardsForHomeSearch(query, locale, onHome),
     [query, locale, onHome],
   );
 
@@ -356,6 +372,32 @@ function Index() {
                       </li>
                     );
                   })}
+                </ul>
+              </>
+            ) : stepSearch ? (
+              <>
+                <h2 className="text-foreground text-xl font-semibold tracking-tight">
+                  {t.imageGuide}
+                </h2>
+                <ul className="mt-4 grid gap-4 sm:grid-cols-2 clinic-landscape:grid-cols-3 lg:grid-cols-3">
+                  {stepGuides.map((guide) => (
+                    <li key={guide.id}>
+                      <SearchStepGuideCard guide={guide} badge={t.imageGuide} />
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : videoSearch ? (
+              <>
+                <h2 className="text-foreground text-xl font-semibold tracking-tight">
+                  {t.watchVideo}
+                </h2>
+                <ul className="mt-4 grid gap-4 sm:grid-cols-2 clinic-landscape:grid-cols-3 lg:grid-cols-3">
+                  {searchVideos.map((video) => (
+                    <li key={video.id} className="flex">
+                      <IcHomeVideoCard video={video} className={learnCard} uniform />
+                    </li>
+                  ))}
                 </ul>
               </>
             ) : (
@@ -658,5 +700,49 @@ function Index() {
         </div>
       </main>
     </div>
+  );
+}
+
+function SearchStepGuideCard({ guide, badge }: { guide: HomeStepGuide; badge: string }) {
+  const [done, setDone] = useState<Record<string, number[]>>({});
+  const toggleStep = (guideId: string, idx: number) =>
+    setDone((current) => {
+      const checked = current[guideId] ?? [];
+      const next = checked.includes(idx)
+        ? checked.filter((item) => item !== idx)
+        : [...checked, idx];
+      return { ...current, [guideId]: next };
+    });
+
+  return (
+    <ImageGuideDialog
+      product={guide.product}
+      done={done}
+      onToggleStep={toggleStep}
+      trigger={
+        <button
+          type="button"
+          className="border-border bg-card hover:border-primary/40 focus-visible:ring-primary flex h-full w-full flex-col rounded-3xl border p-6 text-left shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift focus-visible:ring-2 focus-visible:outline-none"
+        >
+          <span className="bg-secondary text-secondary-foreground inline-flex w-fit items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium">
+            <Images className="size-3.5" aria-hidden="true" />
+            {badge}
+          </span>
+          <span className="mt-5 flex h-40 items-center justify-center">
+            <img
+              src={publicUrl(guide.image)}
+              alt=""
+              className="max-h-full max-w-full object-contain"
+            />
+          </span>
+          <span className="text-card-foreground mt-5 text-xl font-semibold tracking-tight text-balance">
+            {guide.label}
+          </span>
+          <span className="text-muted-foreground mt-2 text-sm leading-snug text-balance">
+            {guide.detail}
+          </span>
+        </button>
+      }
+    />
   );
 }

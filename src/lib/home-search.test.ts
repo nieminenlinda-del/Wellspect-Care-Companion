@@ -5,6 +5,10 @@ import {
   guideCardsForHomeSearch,
   homeProductPurpose,
   showsHomeGuideCards,
+  showsHomeStepCards,
+  showsHomeVideoCards,
+  stepGuidesForHomeSearch,
+  videoCardsForHomeSearch,
 } from "@/lib/home-search";
 import { productMatchesQuery } from "@/lib/product-search";
 
@@ -164,5 +168,274 @@ describe("existing search behavior", () => {
     expect(homeProductPurpose("bowel", "fi")).toContain("suoli");
     expect(homeProductPurpose("bowel", "en")).toContain("Bowel management");
     expect(homeProductPurpose("women", "en")).toContain("bladder");
+  });
+});
+
+const STEP_GUIDE_IDS = [
+  "lofric-elle-pro",
+  "lofric-elle",
+  "lofric-sense",
+  "lofric-primo-female",
+  "lofric-hydro-kit-female",
+  "lofric-classic-female",
+  "lofric-origo-pro",
+  "lofric-origo-sleeve",
+  "lofric-origo",
+  "lofric-primo",
+  "lofric-hydro-kit",
+  "lofric-classic",
+  "navina-mini",
+  "navina-classic",
+  "navina-smart",
+  "navina-insert",
+];
+
+const SHARED_VIDEO_IDS = [
+  "ic-women",
+  "ic-men",
+  "body-female-urinary",
+  "body-female-bladder",
+  "body-male-urinary",
+  "body-male-bladder",
+  "arabic-women",
+  "arabic-men",
+];
+
+const PRODUCT_VIDEO_IDS = [
+  "lofric-elle-pro-video",
+  "lofric-elle-video",
+  "lofric-sense-video",
+  "lofric-primo-female-video",
+  "lofric-hydro-kit-female-video",
+  "lofric-classic-female-video",
+  "lofric-origo-pro-video",
+  "lofric-origo-sleeve-video",
+  "lofric-origo-video",
+  "lofric-primo-video",
+  "lofric-hydro-kit-video",
+  "lofric-classic-video",
+  "navina-mini-video-0",
+  "navina-mini-video-1",
+  "navina-classic-video",
+  "navina-smart-video",
+  "navina-insert-video",
+];
+
+const ENGLISH_VIDEO_IDS = [...SHARED_VIDEO_IDS, ...PRODUCT_VIDEO_IDS];
+
+const NORWEGIAN_VIDEO_IDS = [
+  ...SHARED_VIDEO_IDS,
+  ...PRODUCT_VIDEO_IDS.flatMap((id) => {
+    if (id === "navina-smart-video" || id === "navina-mini-video-1") return [];
+    if (id === "navina-mini-video-0") return ["navina-mini-video"];
+    return [id];
+  }),
+];
+
+describe("step-by-step guide search", () => {
+  it.each([
+    ["en", "step"],
+    ["en", "step-b"],
+    ["en", "step-by"],
+    ["en", "step by step"],
+    ["en", "step-by-step"],
+    ["en", "STEP-BY-STEP"],
+    ["en", "Step-by-step guide"],
+    ["sv", "steg"],
+    ["sv", "steg-för-steg"],
+    ["sv", "steg för steg"],
+    ["sv", "steg-for-steg"],
+    ["sv", "Steg-för-steg-guide"],
+    ["fi", "vaihe"],
+    ["fi", "vaiheittain"],
+    ["fi", "vaihe vaiheelta"],
+    ["fi", "vaiheittaiset"],
+    ["fi", "pika"],
+    ["fi", "pikaopas"],
+    ["fi", "pikaoppaat"],
+    ["fi", "pikaohje"],
+    ["fi", "pikaohjeet"],
+    ["fi", "PIKAOPAS"],
+    ["da", "trin"],
+    ["da", "trin-for-trin"],
+    ["da", "trin for trin"],
+    ["da", "trinvise"],
+    ["da", "trinvis"],
+    ["da", "Trin-for-trin-guide"],
+    ["no", "trinn"],
+    ["no", "trinnvis"],
+    ["no", "trinnvise"],
+    ["no", "trinn for trinn"],
+    ["no", "steg"],
+    ["no", "step-by-step"],
+    ["no", "Trinnvis guide"],
+  ] as const)("searching %s for %j lists every step-by-step guide", (locale, query) => {
+    expect(showsHomeStepCards(query, true)).toBe(true);
+    expect(showsHomeGuideCards(query, true)).toBe(false);
+    expect(showsHomeVideoCards(query, true)).toBe(false);
+    const guides = stepGuidesForHomeSearch(query, locale, true);
+    const expected =
+      locale === "no" ? STEP_GUIDE_IDS.filter((id) => id !== "navina-smart") : STEP_GUIDE_IDS;
+    expect(guides.map((guide) => guide.id)).toEqual(expected);
+    expect(guides.every((guide) => guide.image.length > 0)).toBe(true);
+    expect(matchingProductIds(query, locale)).toEqual([]);
+  });
+
+  it("uses the locale's product name and category on the card", () => {
+    const english = stepGuidesForHomeSearch("step", "en", true);
+    expect(english.find((guide) => guide.id === "lofric-elle")?.label).toBe("LoFric Elle");
+    expect(english.find((guide) => guide.id === "lofric-elle")?.detail).toBe("IC – women");
+
+    const finnish = stepGuidesForHomeSearch("vaihe", "fi", true);
+    expect(finnish.find((guide) => guide.id === "lofric-elle")?.detail).toBe(
+      "Toistokatetrointi – naiset",
+    );
+    expect(finnish.find((guide) => guide.id === "navina-classic")?.detail).toBe("Suolen hallinta");
+
+    const quick = stepGuidesForHomeSearch("pikaopas", "fi", true);
+    expect(quick.map((guide) => guide.id)).toEqual(finnish.map((guide) => guide.id));
+    expect(quick.find((guide) => guide.id === "lofric-elle")?.detail).toBe(
+      "Toistokatetrointi – naiset",
+    );
+    expect(showsHomeGuideCards("pikaopas", true)).toBe(false);
+    expect(guideCardsForHomeSearch("pikaopas", "fi", true)).toEqual([]);
+    expect(showsHomeGuideCards("opas", true)).toBe(true);
+    expect(showsHomeStepCards("opas", true)).toBe(false);
+    expect(showsHomeGuideCards("oppaat", true)).toBe(true);
+    expect(showsHomeStepCards("oppaat", true)).toBe(false);
+    expect(guideCardsForHomeSearch("opas", "fi", true).map((guide) => guide.id)).toEqual(
+      FINNISH_GUIDE_IDS,
+    );
+    expect(stepGuidesForHomeSearch("opas", "fi", true)).toEqual([]);
+    expect(stepGuidesForHomeSearch("oppaat", "fi", true)).toEqual([]);
+    for (const market of ["en", "sv", "fi", "da", "no"] as const) {
+      expect(matchingProductIds("pika", market)).toEqual([]);
+      expect(matchingProductIds("pikaopas", market)).toEqual([]);
+      expect(matchingProductIds("pikaoppaat", market)).toEqual([]);
+      expect(matchingProductIds("pikaohje", market)).toEqual([]);
+      expect(matchingProductIds("pikaohjeet", market)).toEqual([]);
+    }
+
+    const swedish = stepGuidesForHomeSearch("steg-för-steg", "sv", true);
+    expect(swedish.find((guide) => guide.id === "lofric-elle")?.detail).toBe("RIK – kvinnor");
+    expect(swedish.map((guide) => guide.id)).toEqual(
+      stepGuidesForHomeSearch("step", "sv", true).map((guide) => guide.id),
+    );
+  });
+
+  it("stays off the idle home and off other screens", () => {
+    expect(showsHomeStepCards("", true)).toBe(false);
+    expect(showsHomeStepCards("   ", true)).toBe(false);
+    expect(stepGuidesForHomeSearch("", "en", true)).toEqual([]);
+    expect(stepGuidesForHomeSearch("step", "en", false)).toEqual([]);
+    expect(stepGuidesForHomeSearch("vaihe", "fi", false)).toEqual([]);
+    expect(stepGuidesForHomeSearch("steg", "sv", false)).toEqual([]);
+    expect(stepGuidesForHomeSearch("step lofric", "en", true)).toEqual([]);
+  });
+});
+
+describe("video search", () => {
+  it.each([
+    ["en", "video"],
+    ["en", "videos"],
+    ["en", "Videos"],
+    ["sv", "video"],
+    ["sv", "videor"],
+    ["sv", "film"],
+    ["sv", "filmer"],
+    ["sv", "filmen"],
+    ["sv", "videoguide"],
+    ["fi", "video"],
+    ["fi", "videot"],
+    ["fi", "opastusvideo"],
+    ["da", "video"],
+    ["da", "videoer"],
+    ["da", "videoen"],
+    ["da", "film"],
+    ["no", "video"],
+    ["no", "videoer"],
+    ["no", "videoen"],
+    ["no", "film"],
+    ["no", "filmer"],
+  ] as const)("searching %s for %j lists every video", (locale, query) => {
+    expect(showsHomeVideoCards(query, true)).toBe(true);
+    expect(showsHomeStepCards(query, true)).toBe(false);
+    expect(showsHomeGuideCards(query, true)).toBe(false);
+    const videos = videoCardsForHomeSearch(query, locale, true);
+    const expected = locale === "no" ? NORWEGIAN_VIDEO_IDS : ENGLISH_VIDEO_IDS;
+    expect(videos.map((video) => video.id)).toEqual(expected);
+    expect(
+      videos.every(
+        (video) => video.src.length > 0 && video.title.length > 0 && video.poster.length > 0,
+      ),
+    ).toBe(true);
+    expect(matchingProductIds(query, locale)).toEqual([]);
+  });
+
+  it("uses each language's own video titles", () => {
+    const english = videoCardsForHomeSearch("videos", "en", true);
+    expect(english.find((video) => video.id === "ic-women")?.title).toBe(
+      "Introduction to IC for women video",
+    );
+    expect(english.find((video) => video.id === "arabic-women")?.title).toBe(
+      "IC for women video in Arabic",
+    );
+    expect(english.find((video) => video.id === "lofric-elle-video")?.title).toBe(
+      "LoFric Elle · IC – women",
+    );
+    expect(english.find((video) => video.id === "navina-mini-video-0")?.title).toBe(
+      "Navina Mini · With extension tube",
+    );
+    expect(english.map((video) => video.id)).toEqual(
+      videoCardsForHomeSearch("video", "en", true).map((video) => video.id),
+    );
+
+    const finnish = videoCardsForHomeSearch("videot", "fi", true);
+    expect(finnish.find((video) => video.id === "ic-women")?.title).toBe(
+      "Johdanto toistokatetrointiin naisille – video",
+    );
+    expect(finnish.find((video) => video.id === "arabic-women")?.title).toBe(
+      "Toistokatetrointivideo naisille arabiaksi",
+    );
+    expect(finnish.find((video) => video.id === "lofric-elle-video")?.title).toBe(
+      "LoFric Elle · Toistokatetrointi – naiset",
+    );
+
+    const swedish = videoCardsForHomeSearch("filmer", "sv", true);
+    expect(swedish.find((video) => video.id === "ic-women")?.title).toBe(
+      "Introduktion till RIK för kvinnor – film",
+    );
+    expect(swedish.find((video) => video.id === "arabic-women")?.title).toBe(
+      "RIK-film för kvinnor på arabiska",
+    );
+    expect(swedish.find((video) => video.id === "body-female-urinary")?.title).toBe(
+      "Hur kvinnans urinvägar fungerar – film",
+    );
+
+    const danish = videoCardsForHomeSearch("videoen", "da", true);
+    expect(danish.find((video) => video.id === "ic-women")?.title).toBe(
+      "Introduktion til RIK for kvinder – video",
+    );
+
+    const norwegian = videoCardsForHomeSearch("filmer", "no", true);
+    expect(norwegian.find((video) => video.id === "ic-women")?.title).toBe(
+      "Introduksjon til RIK for kvinner – video",
+    );
+    expect(norwegian.find((video) => video.id === "navina-mini-video")?.title).toBe(
+      "Navina Mini · Tarmomsorg",
+    );
+    expect(norwegian.some((video) => video.id === "navina-smart-video")).toBe(false);
+  });
+
+  it("stays off the idle home and off other screens", () => {
+    expect(showsHomeVideoCards("", true)).toBe(false);
+    expect(showsHomeVideoCards("   ", true)).toBe(false);
+    expect(videoCardsForHomeSearch("", "en", true)).toEqual([]);
+    expect(videoCardsForHomeSearch("video", "en", false)).toEqual([]);
+    expect(videoCardsForHomeSearch("videot", "fi", false)).toEqual([]);
+    expect(videoCardsForHomeSearch("filmer", "sv", false)).toEqual([]);
+    expect(videoCardsForHomeSearch("video navina", "en", true)).toEqual([]);
+    expect(guideCardsForHomeSearch("video", "en", true)).toEqual([]);
+    expect(stepGuidesForHomeSearch("videos", "fi", true)).toEqual([]);
   });
 });

@@ -95,15 +95,17 @@ export function IcHomeVideoCard({
               >
                 {video.title}
               </span>
-              <span
-                className={
-                  uniform || compact
-                    ? "text-muted-foreground mt-1 block text-sm"
-                    : "text-muted-foreground mt-3 block text-base"
-                }
-              >
-                {video.duration}
-              </span>
+              {video.duration !== "" && (
+                <span
+                  className={
+                    uniform || compact
+                      ? "text-muted-foreground mt-1 block text-sm"
+                      : "text-muted-foreground mt-3 block text-base"
+                  }
+                >
+                  {video.duration}
+                </span>
+              )}
             </span>
           </span>
           <span
