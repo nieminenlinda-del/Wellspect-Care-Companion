@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isGuideQuery, productMatchesQuery } from "@/lib/product-search";
+import { isGuideQuery, isStepQuery, isVideoQuery, productMatchesQuery } from "@/lib/product-search";
 
 describe("isGuideQuery", () => {
   it("matches Finnish singular opas and plural oppaat", () => {
@@ -32,6 +32,148 @@ describe("isGuideQuery", () => {
     expect(isGuideQuery("opas lofric")).toBe(false);
     expect(isGuideQuery("guide origo")).toBe(false);
     expect(isGuideQuery("navina")).toBe(false);
+  });
+});
+
+describe("isStepQuery", () => {
+  it.each([
+    "step",
+    "step-b",
+    "step-by",
+    "step by step",
+    "step-by-step",
+    "STEP-BY-STEP",
+    "  step-by-step.  ",
+    "step-by-step guide",
+    "Step-by-step guide",
+  ])("matches English %j", (query) => {
+    expect(isStepQuery(query)).toBe(true);
+    expect(isVideoQuery(query)).toBe(false);
+    expect(isGuideQuery(query)).toBe(false);
+  });
+
+  it.each([
+    "steg",
+    "steg-f",
+    "steg-för",
+    "steg för steg",
+    "steg-för-steg",
+    "steg-for-steg",
+    "Steg-för-steg-guide",
+  ])("matches Swedish %j", (query) => {
+    expect(isStepQuery(query)).toBe(true);
+    expect(isVideoQuery(query)).toBe(false);
+  });
+
+  it.each(["vaihe", "vaihe v", "vaihe vaiheelta", "Vaiheittain", "vaiheittaiset"])(
+    "matches Finnish %j",
+    (query) => {
+      expect(isStepQuery(query)).toBe(true);
+      expect(isVideoQuery(query)).toBe(false);
+    },
+  );
+
+  it.each([
+    "trin",
+    "trin-f",
+    "trin-for-trin",
+    "trin for trin",
+    "Trin-for-trin-guide",
+    "trinvis",
+    "trinvise",
+  ])("matches Danish %j", (query) => {
+    expect(isStepQuery(query)).toBe(true);
+    expect(isVideoQuery(query)).toBe(false);
+  });
+
+  it.each([
+    "trinn",
+    "trinn-f",
+    "trinn for trinn",
+    "trinn-for-trinn",
+    "trinnvis",
+    "trinnvise",
+    "Trinnvis guide",
+  ])("matches Norwegian %j", (query) => {
+    expect(isStepQuery(query)).toBe(true);
+    expect(isVideoQuery(query)).toBe(false);
+  });
+
+  it("does not treat partial words, filler words, or mixed product queries as step guides", () => {
+    expect(isStepQuery("")).toBe(false);
+    expect(isStepQuery("   ")).toBe(false);
+    expect(isStepQuery("ste")).toBe(false);
+    expect(isStepQuery("by")).toBe(false);
+    expect(isStepQuery("b")).toBe(false);
+    expect(isStepQuery("for")).toBe(false);
+    expect(isStepQuery("vaihei")).toBe(false);
+    expect(isStepQuery("stepping")).toBe(false);
+    expect(isStepQuery("step lofric")).toBe(false);
+    expect(isStepQuery("guide")).toBe(false);
+    expect(isStepQuery("opas")).toBe(false);
+    expect(isStepQuery("video")).toBe(false);
+  });
+});
+
+describe("isVideoQuery", () => {
+  it.each(["video", "videos", "Video", "VIDEOS", "  videos.  "])("matches English %j", (query) => {
+    expect(isVideoQuery(query)).toBe(true);
+    expect(isStepQuery(query)).toBe(false);
+    expect(isGuideQuery(query)).toBe(false);
+  });
+
+  it.each([
+    "video",
+    "videor",
+    "film",
+    "filmer",
+    "filmen",
+    "videoguide",
+    "Steg-för-steg-videoguide",
+  ])("matches Swedish %j", (query) => {
+    expect(isVideoQuery(query)).toBe(true);
+    expect(isStepQuery(query)).toBe(false);
+  });
+
+  it.each(["video", "videot", "opastusvideo", "Vaiheittaiset videot"])(
+    "matches Finnish %j",
+    (query) => {
+      expect(isVideoQuery(query)).toBe(true);
+      expect(isStepQuery(query)).toBe(false);
+    },
+  );
+
+  it.each(["video", "videoer", "videoen", "film", "videoguide", "Trin-for-trin videoguide"])(
+    "matches Danish %j",
+    (query) => {
+      expect(isVideoQuery(query)).toBe(true);
+      expect(isStepQuery(query)).toBe(false);
+    },
+  );
+
+  it.each(["video", "videoer", "videoen", "film", "filmer", "Trinnvis videoguide"])(
+    "matches Norwegian %j",
+    (query) => {
+      expect(isVideoQuery(query)).toBe(true);
+      expect(isStepQuery(query)).toBe(false);
+    },
+  );
+
+  it("does not treat partial words or mixed product queries as videos", () => {
+    expect(isVideoQuery("")).toBe(false);
+    expect(isVideoQuery("vide")).toBe(false);
+    expect(isVideoQuery("fil")).toBe(false);
+    expect(isVideoQuery("films")).toBe(false);
+    expect(isVideoQuery("video navina")).toBe(false);
+    expect(isVideoQuery("opastus")).toBe(false);
+    expect(isVideoQuery("step")).toBe(false);
+    expect(isVideoQuery("guide")).toBe(false);
+  });
+
+  it("keeps an English step-by-step video label on videos", () => {
+    expect(isVideoQuery("Step-by-step video guide")).toBe(true);
+    expect(isStepQuery("Step-by-step video guide")).toBe(false);
+    expect(isVideoQuery("step-by-step video")).toBe(true);
   });
 });
 
