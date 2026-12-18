@@ -108,7 +108,7 @@ const en: UIStrings = {
   enlargeIllustration: "Enlarge illustration",
   qrLearnMore: "Learn more on the website",
   brochurePdfGuide: "Brochure / PDF guide",
-  brochureCicWomen: "Starting Intermittent Catheterization for Women",
+  brochureCicWomen: "Starting Intermittent Catheterisation for Women",
   brochureCicMen: "IC – men",
   brochureTai: "TAI guide",
   brochureLifeWithNavina: "Life with Navina",

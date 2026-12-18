@@ -21,11 +21,11 @@ const L = (en: string, sv: string, fi: string, da: string, no: string): Localize
 export const origoSleeveIfu: IfuClinical = {
   indications: [
     L(
-      "For short and long term bladder management with intermittent urinary catheterization.",
-      "För både kort- och långvarig intermittent kateterisering.",
+      "For short and long term bladder management with Intermittent urinary Catheterisation.",
+      "För både kort- och långvarig Intermittent Kateterisering.",
       "Lyhyt- ja pitkäaikaiseen virtsarakon omatoimiseen toistokatetrointiin.",
-      "Til kort- og langvarig blærebehandling med intermitterende urinkateterisering.",
-      "For kort- og langsiktig blæretømming med intermitterende kateterisering.",
+      "Til kort- og langvarig blærebehandling med Intermitterende Urinkateterisering.",
+      "For kort- og langsiktig blæretømming med Intermitterende Kateterisering.",
     ),
     L(
       "For adults, adolescents.",
