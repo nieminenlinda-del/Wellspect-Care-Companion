@@ -116,6 +116,10 @@ const brochureCatalog: Partial<Record<LocaleCode, Partial<Record<BrochureId, Bro
       image: "/images/qr/brochure/da/origo-pro.png",
       url: "https://wellspect.qrd.by/4i0q2p",
     },
+    "origo-sleeve": {
+      image: "/images/qr/brochure/da/origo-sleeve.png",
+      url: "https://wellspect.qrd.by/q4jcnz",
+    },
     tai: {
       image: "/images/qr/brochure/tai/da.png",
       url: "https://wellspect.qrd.by/lorzn3",
@@ -141,6 +145,10 @@ const brochureCatalog: Partial<Record<LocaleCode, Partial<Record<BrochureId, Bro
     "origo-pro": {
       image: "/images/qr/brochure/no/origo-pro.png",
       url: "https://wellspect.qrd.by/tmc74f",
+    },
+    "origo-sleeve": {
+      image: "/images/qr/brochure/no/origo-sleeve.png",
+      url: "https://wellspect.qrd.by/ksefqj",
     },
     tai: {
       image: "/images/qr/brochure/tai/no.png",
@@ -219,6 +227,7 @@ const brochureCovers: Partial<Record<LocaleCode, Partial<Record<BrochureId, stri
     elle: "/images/qr/brochure/covers/da/elle.png",
     "elle-pro": "/images/qr/brochure/covers/da/elle-pro.png",
     "origo-pro": "/images/qr/brochure/covers/da/origo-pro.png",
+    "origo-sleeve": "/images/qr/brochure/covers/da/origo-sleeve.png",
     tai: "/images/qr/brochure/covers/da/tai.png",
   },
   no: {
@@ -227,6 +236,7 @@ const brochureCovers: Partial<Record<LocaleCode, Partial<Record<BrochureId, stri
     elle: "/images/qr/brochure/covers/no/elle.png",
     "elle-pro": "/images/qr/brochure/covers/no/elle-pro.png",
     "origo-pro": "/images/qr/brochure/covers/no/origo-pro.png",
+    "origo-sleeve": "/images/qr/brochure/covers/no/origo-sleeve.png",
     tai: "/images/qr/brochure/covers/no/tai.png",
   },
   en: {
@@ -270,6 +280,7 @@ const brochureTitles: Partial<Record<LocaleCode, Partial<Record<BrochureId, stri
     elle: "Din trin-for-trin guide til Ren Intermitterende katerterisering (RIK)",
     "elle-pro": "Din trin-for-trin guide til Ren Intermitterende kateterisering (RIK)",
     "origo-pro": "Din trinvise vejledning Guide til Ren Intermitterende Kateterisering (RIK)",
+    "origo-sleeve": "Din trinvise vejledning Guide til Ren Intermitterende Kateterisering (RIK)",
     "cic-women": "REN INTERMITTERENDE KATETERISERING",
     "cic-men": "REN INTERMITTERENDE KATETERISERING",
     tai: "At leve med Navina Tarmirrigation",
@@ -287,6 +298,7 @@ const brochureTitles: Partial<Record<LocaleCode, Partial<Record<BrochureId, stri
     elle: "Din step-by-step guide til Ren Intermitterende Kateterisering (RIK)",
     "elle-pro": "Din step-by-step guide til Ren Intermitterende Kateterisering (RIK)",
     "origo-pro": "Din step-by-step-guide til Intermitterende Kateterisering (RIK)",
+    "origo-sleeve": "Din step-by-step-guide til Ren Intermitterende Kateterisering (RIK)",
     "cic-women": "REN INTERMITTERENDE KATETERISERING",
     "cic-men": "REN INTERMITTERENDE KATETERISERING",
     tai: "Å leve med Navina Tarmirrigasjon",

@@ -98,6 +98,24 @@ describe("existing search behavior", () => {
     expect(danish.find((guide) => guide.id === "tai")?.detail).toBe(
       "At leve med Navina Tarmirrigation",
     );
+    expect(danish.find((guide) => guide.id === "origo-sleeve")).toMatchObject({
+      label: "LoFric Origo Sleeve",
+      detail: "Din trinvise vejledning Guide til Ren Intermitterende Kateterisering (RIK)",
+      url: "https://wellspect.qrd.by/q4jcnz",
+      image: "/images/qr/brochure/da/origo-sleeve.png",
+      cover: "/images/qr/brochure/covers/da/origo-sleeve.png",
+    });
+
+    const norwegian = guideCardsForHomeSearch("guider", "no", true);
+    expect(norwegian.find((guide) => guide.id === "origo-sleeve")).toMatchObject({
+      label: "LoFric Origo Sleeve",
+      detail: "Din step-by-step-guide til Ren Intermitterende Kateterisering (RIK)",
+      url: "https://wellspect.qrd.by/ksefqj",
+      image: "/images/qr/brochure/no/origo-sleeve.png",
+      cover: "/images/qr/brochure/covers/no/origo-sleeve.png",
+    });
+    expect(guideCardsForHomeSearch("", "da", true)).toEqual([]);
+    expect(guideCardsForHomeSearch("", "no", true)).toEqual([]);
   });
 
   it("keeps product queries on product search", () => {
