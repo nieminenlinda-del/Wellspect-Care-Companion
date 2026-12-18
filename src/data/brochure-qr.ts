@@ -259,12 +259,12 @@ const brochureCovers: Partial<Record<LocaleCode, Partial<Record<BrochureId, stri
  */
 const brochureTitles: Partial<Record<LocaleCode, Partial<Record<BrochureId, string>>>> = {
   en: {
-    elle: "Your Step-by-Step Guide to Intermittent Catheterization (IC)",
-    "elle-pro": "Your Step-by-Step Guide to Intermittent Catheterization (IC)",
-    "origo-pro": "Your Step-by-Step Guide to Intermittent Catheterization (IC)",
-    "origo-sleeve": "Your Step-by-Step Guide to Intermittent Catheterization (IC)",
-    "cic-women": "Starting Intermittent Catheterization for Women",
-    "cic-men": "BLADDER MANAGEMENT AND INTERMITTENT CATHETERIZATION",
+    elle: "Your Step-by-Step Guide to Intermittent Catheterisation (IC)",
+    "elle-pro": "Your Step-by-Step Guide to Intermittent Catheterisation (IC)",
+    "origo-pro": "Your Step-by-Step Guide to Intermittent Catheterisation (IC)",
+    "origo-sleeve": "Your Step-by-Step Guide to Intermittent Catheterisation (IC)",
+    "cic-women": "Starting Intermittent Catheterisation for Women",
+    "cic-men": "BLADDER MANAGEMENT AND INTERMITTENT CATHETERISATION",
     tai: "Life with Navina Irrigation when you suffer from Bowel Dysfunction",
   },
   sv: {
@@ -277,8 +277,8 @@ const brochureTitles: Partial<Record<LocaleCode, Partial<Record<BrochureId, stri
     tai: "Att leva med Navina Tarmirrigering",
   },
   da: {
-    elle: "Din trin-for-trin guide til Ren Intermitterende katerterisering (RIK)",
-    "elle-pro": "Din trin-for-trin guide til Ren Intermitterende kateterisering (RIK)",
+    elle: "Din trin-for-trin guide til Ren Intermitterende Katerterisering (RIK)",
+    "elle-pro": "Din trin-for-trin guide til Ren Intermitterende Kateterisering (RIK)",
     "origo-pro": "Din trinvise vejledning Guide til Ren Intermitterende Kateterisering (RIK)",
     "origo-sleeve": "Din trinvise vejledning Guide til Ren Intermitterende Kateterisering (RIK)",
     "cic-women": "REN INTERMITTERENDE KATETERISERING",

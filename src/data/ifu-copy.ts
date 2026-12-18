@@ -28,11 +28,11 @@ const L = (en: string, sv: string, fi: string, da: string, no: string): Localize
 export const classicIfu: IfuClinical = {
   indications: [
     L(
-      "For short and long term intermittent urinary catheterization.",
+      "For short and long term Intermittent urinary Catheterisation.",
       "För kort- och långtidsanvändning vid kateterisering av urinvägarna.",
       "Lyhyt- ja pitkäaikaiseen omatoimiseen toistokatetrointiin.",
-      "Til intermitterende kort- og langtidskateterisering.",
-      "For kort- og langvarig intermitterende kateterisering.",
+      "Til Intermitterende kort- og langtidskateterisering.",
+      "For kort- og langvarig Intermitterende Kateterisering.",
     ),
     L(
       "For adults, adolescents, children, and infants.",
@@ -159,11 +159,11 @@ export const classicIfu: IfuClinical = {
 export const elleProIfu: IfuClinical = {
   indications: [
     L(
-      "For both short- and long-term use of clean intermittent catheterisation.",
-      "För både kort- och långtidsanvändning av ren intermittent kateterisering.",
+      "For both short- and long-term use of clean Intermittent Catheterisation.",
+      "För både kort- och långtidsanvändning av ren Intermittent Kateterisering.",
       "Lyhyt- ja pitkäaikaiseen virtsarakon toistokatetrointiin.",
-      "Til kort- og langtidsbehandling af urinblæren med intermitterende urinkateterisering.",
-      "Til kort- og langsiktig blæretømming med ren intermitterende kateterisering.",
+      "Til kort- og langtidsbehandling af urinblæren med Intermitterende Urinkateterisering.",
+      "Til kort- og langsiktig blæretømming med ren Intermitterende Kateterisering.",
     ),
     L(
       "Female users, adults, adolescents and children.",
@@ -283,11 +283,11 @@ export const elleProIfu: IfuClinical = {
 export const hydroKitIfu: IfuClinical = {
   indications: [
     L(
-      "For short and long term bladder management with intermittent urinary catheterization.",
-      "För både kort- och långvarig intermittent kateterisering.",
+      "For short and long term bladder management with Intermittent urinary Catheterisation.",
+      "För både kort- och långvarig Intermittent Kateterisering.",
       "Lyhyt- ja pitkäaikaiseen virtsarakon omatoimiseen toistokatetrointiin.",
-      "Til kort- og langtidsbehandling med intermitterende urinkateterisering.",
-      "For kort- og langsiktig blæretømming med intermitterende kateterisering.",
+      "Til kort- og langtidsbehandling med Intermitterende Urinkateterisering.",
+      "For kort- og langsiktig blæretømming med Intermitterende Kateterisering.",
     ),
     L(
       "For adults, adolescents and children.",
@@ -419,11 +419,11 @@ export const origoIfu: IfuClinical = {
   indications: hydroKitIfu.indications.map((item, index) =>
     index === 0
       ? L(
-          "For short and long term bladder management with intermittent urinary catheterization.",
-          "För både kort- och långvarig intermittent kateterisering.",
+          "For short and long term bladder management with Intermittent urinary Catheterisation.",
+          "För både kort- och långvarig Intermittent Kateterisering.",
           "Lyhyt- ja pitkäaikaiseen virtsarakon omatoimiseen toistokatetrointiin.",
-          "Til kort- og langvarig blærebehandling med intermitterende urinkateterisering.",
-          "For kort- og langsiktig blæretømming med intermitterende kateterisering.",
+          "Til kort- og langvarig blærebehandling med Intermitterende Urinkateterisering.",
+          "For kort- og langsiktig blæretømming med Intermitterende Kateterisering.",
         )
       : item,
   ),
@@ -544,11 +544,11 @@ export const origoIfu: IfuClinical = {
 export const senseIfu: IfuClinical = {
   indications: [
     L(
-      "For short and long term bladder management with intermittent urinary catheterization.",
-      "För både kort- och långtidsanvändning av intermittent kateterisering.",
+      "For short and long term bladder management with Intermittent urinary Catheterisation.",
+      "För både kort- och långtidsanvändning av Intermittent Kateterisering.",
       "Lyhyt- ja pitkäaikaiseen virtsarakon omatoimiseen toistokatetrointiin.",
-      "Til kort- og langtidsbehandling med intermitterende urinkateterisering.",
-      "For kort- og langsiktig blæretømming med intermitterende kateterisering.",
+      "Til kort- og langtidsbehandling med Intermitterende Urinkateterisering.",
+      "For kort- og langsiktig blæretømming med Intermitterende Kateterisering.",
     ),
     L(
       "Female users, adults, adolescents and children.",
@@ -675,11 +675,11 @@ export const senseIfu: IfuClinical = {
 export const primoIfu: IfuClinical = {
   indications: [
     L(
-      "For short and long term bladder management with intermittent urinary catheterization.",
-      "För både kort- och långtidsanvändning av intermittent kateterisering.",
+      "For short and long term bladder management with Intermittent urinary Catheterisation.",
+      "För både kort- och långtidsanvändning av Intermittent Kateterisering.",
       "Lyhyt- ja pitkäaikaiseen virtsarakon omatoimiseen toistokatetrointiin.",
-      "Til kort- og langtidsbehandling med intermitterende urinkateterisering.",
-      "For kort- og langsiktig blæretømming med intermitterende kateterisering.",
+      "Til kort- og langtidsbehandling med Intermitterende Urinkateterisering.",
+      "For kort- og langsiktig blæretømming med Intermitterende Kateterisering.",
     ),
     L(
       "For adults, adolescents, children and infants.",

@@ -77,10 +77,10 @@ describe("existing search behavior", () => {
     const english = guideCardsForHomeSearch("guides", "en", true);
     expect(english.map((guide) => guide.id)).toEqual(FINNISH_GUIDE_IDS);
     expect(english.find((guide) => guide.id === "cic-women")?.label).toBe(
-      "Starting Intermittent Catheterization for Women",
+      "Starting Intermittent Catheterisation for Women",
     );
     expect(english.find((guide) => guide.id === "elle")?.detail).toBe(
-      "Your Step-by-Step Guide to Intermittent Catheterization (IC)",
+      "Your Step-by-Step Guide to Intermittent Catheterisation (IC)",
     );
     expect(guideCardsForHomeSearch("guide", "en", true).map((guide) => guide.id)).toEqual(
       english.map((guide) => guide.id),

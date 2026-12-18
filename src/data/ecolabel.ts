@@ -33,7 +33,7 @@ export const ecolabelContent: Record<LocaleCode, EcolabelContent> = {
     heading: "Environment",
     paragraphs: [
       "LoFric catheters are PVC-free and made of a polyolefin-based elastomer (POBE). It is an elastic material, free from plasticisers, known as phthalates. POBE has a 33% lower environmental impact compared with polyurethane.",
-      "LoFric was the first among hydrophilic intermittent catheters to receive the Nordic Swan Ecolabel. To be awarded the Nordic Swan Ecolabel, a product must meet strict environmental requirements. These include, among other things, restrictions and bans on various types of chemical substances in both production and the product.",
+      "LoFric was the first among hydrophilic Intermittent catheters to receive the Nordic Swan Ecolabel. To be awarded the Nordic Swan Ecolabel, a product must meet strict environmental requirements. These include, among other things, restrictions and bans on various types of chemical substances in both production and the product.",
       "The Nordic Swan Ecolabel makes it easier for users to make a good environmental choice when choosing a catheter.",
     ],
     appliesLabel: "The Nordic Swan Ecolabel applies to:",
@@ -81,7 +81,7 @@ export const ecolabelContent: Record<LocaleCode, EcolabelContent> = {
     heading: "Miljø",
     paragraphs: [
       "LoFric-katetre er PVC-frie og fremstillet af polyolefinbaseret elastomer (POBE). Det er et elastisk materiale, frit for blødgørere, såkaldte ftalater. POBE har 33% lavere miljøpåvirkning sammenlignet med polyuretan.",
-      "LoFric var først blandt hydrofile intermitterende katetre til at opnå det nordiske miljømærke Svanemærket. For at få tildelt Svanemærket skal et produkt opfylde strenge miljøkrav. Disse omfatter blandt andet begrænsninger og forbud mod forskellige typer kemiske stoffer både i produktionen og i produktet.",
+      "LoFric var først blandt hydrofile Intermitterende katetre til at opnå det nordiske miljømærke Svanemærket. For at få tildelt Svanemærket skal et produkt opfylde strenge miljøkrav. Disse omfatter blandt andet begrænsninger og forbud mod forskellige typer kemiske stoffer både i produktionen og i produktet.",
       "Svanemærket gør det lettere for brugerne at træffe et godt miljøvalg, når de vælger kateter.",
     ],
     appliesLabel: "Svanemærket gælder:",

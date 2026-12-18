@@ -31,10 +31,10 @@ const optionalTitle: LocalizedText = {
 
 export const origoSleeveIntro: LocalizedText = L(
   "",
-  "LoFric Origo, hydrofil tappningskateter för engångsbruk med saltlösning för aktivering. För kort- och långvarig blåsskötsel med intermittent kateterisering. Endast efter förskrivning; följ utbildningen från vårdpersonalen; se bruksanvisningen i förpackningen.",
+  "LoFric Origo, hydrofil tappningskateter för engångsbruk med saltlösning för aktivering. För kort- och långvarig blåsskötsel med Intermittent Kateterisering. Endast efter förskrivning; följ utbildningen från vårdpersonalen; se bruksanvisningen i förpackningen.",
   "LoFric Origo, kertakäyttöinen hydrofiilinen virtsakatetri ja suolaliuos aktivointia varten. Lyhyt- ja pitkäaikaiseen virtsarakon omatoimiseen toistokatetrointiin. Vain terveydenhuollon ammattilaisen määräyksestä; noudata saatua koulutusta; katso pakkauksen käyttöohje.",
-  "LoFric Origo, hydrofilt engangskateter med saltvandsopløsning til aktivering. Til kort- og langvarig blærebehandling med intermitterende urinkateterisering. Kun på bevilling; følg sundhedspersonalets oplæring; se brugsanvisningen i pakken.",
-  "LoFric Origo, hydrofilt engangskateter med saltløsning for aktivering. For kort- og langsiktig blæretømming med intermitterende kateterisering. Kun på resept; følg opplæringen fra helsepersonell; se bruksanvisningen i pakken.",
+  "LoFric Origo, hydrofilt engangskateter med saltvandsopløsning til aktivering. Til kort- og langvarig blærebehandling med Intermitterende Urinkateterisering. Kun på bevilling; følg sundhedspersonalets oplæring; se brugsanvisningen i pakken.",
+  "LoFric Origo, hydrofilt engangskateter med saltløsning for aktivering. For kort- og langsiktig blæretømming med Intermitterende Kateterisering. Kun på resept; følg opplæringen fra helsepersonell; se bruksanvisningen i pakken.",
 );
 
 export const origoSleeveNote: LocalizedText = L(
