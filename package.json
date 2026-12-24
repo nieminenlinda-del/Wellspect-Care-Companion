@@ -19,7 +19,8 @@
     "cap:sync": "cap sync android",
     "cap:copy": "cap copy android",
     "cap:open": "cap open android",
-    "android:apk": "npm run build && cap sync android && cd android && ./gradlew assembleDebug"
+    "android:kiosk": "node scripts/configure-android-kiosk.mjs",
+    "android:apk": "npm run build && cap sync android && node scripts/configure-android-kiosk.mjs && cd android && ./gradlew assembleDebug"
   },
   "overrides": {
     "rolldown": "1.2.1"
